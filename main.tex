@@ -1,0 +1,3272 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,top=.97in,bottom=1.02in,footskip=.42in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The critical torus partition function and correlation lengths for hard hexagons},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfkeywords={hard hexagons, transfer matrix, modular invariance, critical exponents, triangular
+lattice}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\atanh}{atanh}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ath}{a_{\rm th}}
+\newcommand{\mass}{\mathfrak{m}}
+\newcommand{\vel}{v_*}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.2em}}
+\makeatother
+\newcommand{\groupentry}[1]{\addtocontents{toc}{\protect\par\protect\addvspace{.65em}%
+  \protect\noindent\protect\textbf{#1}\protect\par\protect\nobreak\protect\vspace{.18em}}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{The critical torus partition function\\and correlation lengths for hard hexagons}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 30, 2026}
+
+\begin{document}
+\begingroup
+% The only monospaced text in the title is the correspondence address.
+\protected\def\texttt#1{\href{mailto:#1}{{\ttfamily #1}}}
+\maketitle
+\endgroup
+\begin{abstract}
+For the hard-hexagon gas on the triangular lattice we determine the limit of the critical
+partition function on tori with periods $(n,0),(a,m)$ divisible by three and convergent
+Euclidean modulus in the upper half-plane. After removal of the bulk factor the limit is
+the $D_4$ invariant of the $c=4/5$ minimal model. A logarithmic contour integral fixes the
+allowed weights. Rotation of finite traces controls their tails and determines the
+multiplicities, including the first two nonzero cylinder dimensions $2/15$ and $4/5$.
+A color twist gives a nonlocal chiral projection of weight $2/3$.
+We also prove integrated Ward identities and tightness of the centered plane occupation
+field at normalization $N^{-6/5}$. In a pure phase the slowest local exponential
+correlation length diverges with exponent $5/6$, with an amplitude ratio of two.
+We compute the amplitude of the log-activity response and obtain a lower bound of
+order $t_0^{-13/9}$ for the ordered susceptibility, where $t_0=\log(z/z_c)$.
+The plane spin two-point exponent remains open.
+\end{abstract}
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+A transfer matrix gives two different kinds of information about a lattice gas.
+Its powers on a torus count states with their multiplicities. Between two local
+observations the same powers are weighted by matrix elements, which can tend to
+zero as the circumference grows. We study both questions for hard hexagons.
+For the first we control the contribution of the entire spectrum to a trace
+with arbitrary limiting shear. For the second we construct a local test that
+retains a slow mode when the cylinder opens into the plane.
+
+Baxter determined the critical activity and bulk thermodynamics~\cite{Baxter,BaxterBook}.
+Baxter and Pearce derived finite eigenvalue equations and obtained the correlation-length
+exponent $5/6$ on both sides~\cite{BP}.
+Fujimoto's calculation~\cite{Fujimoto} gives the two amplitudes and their ratio of two.
+Theorem~\ref{th:mass} proves the asymptotics for the slowest local decay in a pure
+phase, leaving the rate for a prescribed spin open.
+
+Kl\"umper and Pearce obtained $c=4/5$ and dimensions including $2/15$ and $4/5$~\cite{KP}.
+In 1992 they identified the character sum in Theorem~\ref{th:torus} as the expected
+hard-hexagon invariant~\cite[Section~1.1, (1.33)--(1.34)]{KPfusion}. It is the three-state
+Potts invariant in the ADE classification~\cite{CIZ}. Vanhove et al.~\cite{Bal} resolved
+twisted sectors numerically. The same character sum describes the scaling spectrum
+of the diagonal transfer in Pei's work on the square-lattice three-state Potts
+model~\cite{Pei}. We use no identification of the two lattice transfers.
+
+For hard hexagons we must show which levels occur, determine their multiplicities
+and sum the tail uniformly. We use finite functional identities without assuming
+a distribution of Bethe roots. Section~\ref{sec:setup} specifies the Gibbs classification
+and transfer estimates we use from Peng and Wu~\cite{PW}.
+
+\clearpage
+\tableofcontents
+\clearpage
+\section*{Results and conventions}
+\phantomsection\addcontentsline{toc}{section}{Results and conventions}
+The vertex $x=(i,j)$ is embedded at $i+j e^{i\pi/3}$. Occupied sites form
+an independent set for the edges in directions $(1,0),(0,1),(1,-1)$ and their
+negatives. Each occupied site contributes a factor $z>0$. Write
+$N_x=\eta_x\in\{0,1\}$ for its occupation and $j(x)=i-j\bmod 3$ for its color. Set
+\[
+ \phi=(1+\sqrt5)/2,\qquad z_c=\phi^5,\qquad
+ \rho=(5-\sqrt5)/10,\qquad \vel=\sqrt3/2 .
+\]
+A row advances a perpendicular distance $\vel$. We write $p(h)$ for
+log pressure per site at $z=z_c e^h$, and $\lambda_n(h)$ for the Perron
+root of the physical row of circumference $n$. In the plane we also use
+$t_0=h$, reserving $t$ for a spectral parameter. Unless otherwise
+specified critical cylinder limits use $3\mid n$.
+
+\begin{theorem}[Critical trace and gaps]\label{th:torus}
+Let $Z_{n,m,a}$ be the critical partition sum with periods $(n,0),(a,m)$,
+where $3\mid n,a,m$. If $n\to\infty$ and $(a+m e^{i\pi/3})/n\to\tau\in\mathbb H$, then
+\[
+ e^{-nm p(0)}Z_{n,m,a}\longrightarrow
+ |\chi_0+\chi_3|^2+|\chi_{2/5}+\chi_{7/5}|^2
+                +2|\chi_{1/15}|^2+2|\chi_{2/3}|^2 .
+\]
+The characters are evaluated at $\tau$. The correction in row units is
+\begin{equation}\label{eq:1}
+ \lim_{n\to\infty} n\bigl(\log\lambda_n(0)-n p(0)\bigr)
+   =\frac{\pi\sqrt3}{15}=\frac{\pi\vel}{6}\,\frac45 .
+\end{equation}
+For a nonzero physical eigenvalue $\lambda$ the dimension is measured by
+$n\log(\lambda_n(0)/|\lambda|)/(2\pi\vel)$. The first two nonzero limiting
+dimensions are $2/15$ and $4/5$, with multiplicities two and one.
+The first pair has opposite nontrivial cube-root translation characters.
+\end{theorem}
+
+In the notation of $\mathcal M(6,5)$ use $\chi_h=\chi_{r,s}$ for
+$h=((6r-5s)^2-1)/120$ with the indices below. Explicitly, for $q_\tau=e^{2\pi i\tau}$,
+\[
+ \chi_{r,s}(\tau)=
+ \frac{\displaystyle\sum_{\ell\in\mathbb Z}
+ \left(q_\tau^{(60\ell+6r-5s)^2/120}
+       -q_\tau^{(60\ell+6r+5s)^2/120}\right)}
+      {\displaystyle q_\tau^{1/24}\prod_{k\ge1}(1-q_\tau^k)} .
+\]
+The indices $(1,1),(1,5),(2,1),(2,5),(2,3),(1,3)$ give the six weights
+in the displayed order. We use the $D_4$ designation for this explicit
+modular invariant. The proof requires no construction of continuum fields.
+
+\begin{theorem}[Twist and integrated responses]\label{th:twist}
+For $n=3l\pm1$ the ordered pairs $(0,2/3)$ and $(2/3,0)$ have multiplicity
+one each. The normalized ratio of cut projections in \eqref{eq:63} is conserved under
+Yang--Baxter exchanges with the marking transported as in
+Section~\ref{sec:b13.2}. Its physical propagation tends to
+$\exp(2\pi i(2/3)w)$ when $(a+m e^{i\pi/3})/n\to w$ with $m\ge0$.
+This observable is nonlocal.
+
+The signed one-strand observable \eqref{eq:3} obeys the contour identity
+\eqref{eq:4} at spins $17/5$ and $23/5$ modulo six. The separate local
+statistic \eqref{eq:41} satisfies the integrated cylinder and torus
+identities \eqref{eq:42} and \eqref{eq:58} at all fixed orders.
+\end{theorem}
+
+\clearpage
+\begin{theorem}[Thermal fluctuations]\label{th:fluct}
+In the unique critical plane law,
+\[
+ {\cal E}_N=N^{-6/5}\sum_x(\eta_x-\rho)\delta_{x/N}
+\]
+is tight in $H^{-s}_{\rm loc}$ for every $s>2$, with uniformly bounded
+moments of every order on smooth compactly supported tests.
+On the infinite critical cylinder the total-particle susceptibility per site
+satisfies
+\[
+ \chi_n=\left.\frac1n\partial_h^2\log\lambda_n(h)\right|_{h=0}
+       \sim B''(0)n^{2/5},\qquad B''(0)>0 ,
+\]
+where the scaling function $B$ of \eqref{eq:19} is analytic near zero.
+The integrated full-row counts have subsequential limits with common
+long-time variance rate $B''(0)$.
+\end{theorem}
+
+For the plane results, fix a pure Gibbs state $\mu$ at the indicated activity.
+The normal displacement through two rows is $g=(-1,2)$. Define
+\[
+ b_{\rm pl}=\inf_F\liminf_{l\to\infty}
+ -\frac1{2l}\log|\operatorname{Cov}_\mu(F,\tau_{lg}F)|,
+ \qquad -\log 0=+\infty ,
+\]
+where $\tau_y$ translates by $y$ and $F$ runs over nonconstant bounded
+real local observables. The test may depend on $z$ but its support is fixed
+throughout the distance limit. Write $q$ for the signed theta nome defined
+in Section~\ref{sec:setup}, and put $\ath=5\sqrt5$ and $\mass=|q|^{5/6}$.
+The subscript on $\ath$ distinguishes this constant from torus shear.
+
+\begin{theorem}[Correlation length in a pure phase]\label{th:mass}
+Put $d=1$ below $z_c$ and $d=2$ above. As $z\to z_c$ on the corresponding side,
+\[
+ b_{\rm pl}=(3d+o(1))\mass,\qquad
+ \xi_{\rm pl}^{\rm Eucl}=\frac{\sqrt3}{2b_{\rm pl}}
+ \sim \frac1{2\sqrt3\,d}
+        \left(\frac{5\sqrt5\,z_c}{|z-z_c|}\right)^{5/6}.
+\]
+The same asymptotic holds if the infimum is restricted to one-row tests.
+For $6\mid n$, the lower and upper width limits of the logarithmic
+physical gap outside the leading one or three lines both have this
+per-row mass asymptotic.
+\end{theorem}
+
+For $t_0>0$ choose the phase favoring color zero, with occupation
+probabilities $A$ on that color and $B$ on each other color. Set
+$s_0=1$, $s_1=s_2=-1/2$, $S_x=3s_{j(x)}N_x$. Its spatial mean is $M=A-B$.
+For $\Lambda_L=[0,3L)^2\cap\mathbb Z^2$ use connected fluctuations
+within that phase.
+
+\begin{theorem}[Thermal and spin responses]\label{th:response}
+On either side the variance per site of the particle number converges
+as $L\to\infty$ to $p''(t_0)$, with
+\[
+ p''(t_0)\sim \frac{10}{3\ath^{5/3}}|t_0|^{-1/3}.
+\]
+On the ordered side
+\[
+ \chi_S=\lim_{L\to\infty}\frac{\operatorname{Var}_\mu
+   (\sum_{x\in\Lambda_L} S_x)}{|\Lambda_L|}
+ \ \ge\ \frac{M'(t_0)^2}{p''(t_0)}
+ \sim \frac{\ath^{13/9}}{150}\,t_0^{-13/9}.
+\]
+In particular $\chi_S\ge(\ath^{13/9}/150)t_0^{-13/9}$ for sufficiently
+small $t_0>0$.
+\end{theorem}
+
+Here $\nu=5/6$ refers to the slowest local length and $\alpha=1/3$ to
+the second log-activity derivative. The asymptotic equivalent in the susceptibility estimate concerns the lower bound. Section~\ref{sec:a8} proves that three specified axial
+tests have a common spectral edge and explains why the cylinder ratio
+$2/15$ does not settle the critical spin power in the plane.
+
+\paragraph{Plan of proof.}
+The same five-step equation has two useful limits. At zero nome, the
+first logarithmic correction on each low line has two coefficients.
+A contour calculation restricts both coefficients. Retaining the
+parity of the logarithmic jumps removes a spurious dimension $1/3$.
+The rotated trace bounds the number of low lines and compares widths
+$n$ and $n+3$. A modular calculation then fixes all multiplicities.
+At fixed nonzero nome the first correction to a rotated trace instead
+detects actual low excitations. In the ordered phase the linear terms
+cancel. We use the quadratic term, transport a low excitation to a
+finite interval and obtain a local observation with positive spectral
+weight in a pure plane state.
+
+\groupentry{Lattice identities and plane fluctuations}
+\section{Transfer matrices, the signed nome and the pressure}\label{sec:setup}
+
+\subsection{Bulk input and coordinates}
+A Gibbs law has conditional distribution proportional to $z^{\#\text{ occupied}}$
+on the legal fillings of every finite region given its exterior.
+We use the full classification in~\cite{PW}. Up to and including $z_c$ the
+law is unique. At $z_c$ its density is $\rho$. Above $z_c$ the Gibbs
+simplex has three extremal laws, translates of one another, each
+invariant under color-preserving translations. In phase $j$ color $j$
+has density $A$ and each other color has density $B$. We use the exact
+product for $A-B$ in~\cite[Theorem~7]{PW}. In particular all critical
+plane expectations below are independent of the boundary condition in
+the thermodynamic limit. This last implication follows by compactness,
+since every local weak limit satisfies the finite conditional equations.
+
+For clarity we collect the finite transfer conventions of
+\cite[Sections~1--4]{PW}. Let $R$ increase a site index by one. On the
+independent subsets $A,B$ of a cyclic row of length $n$, the physical
+matrix is
+\[
+ H_n(h)_{A,B}=z^{(|A|+|B|)/2}
+  \one_{\{A\cap B=A\cap RB=\varnothing\}} .
+\]
+It commutes with $R$, satisfies $H_n^{\mathsf T}=R^{-1}H_n$, and has
+strictly positive square by the empty intermediate row. We denote the
+bulk scale by $K_c=e^{p(0)}$ or, away from criticality, $K=e^{p(h)}$.
+For fixed noncritical activity and $3\mid n$, the leading space of
+$H_n/K^n$ has dimension $r_0=1$ below the transition and $r_0=3$
+above it. Its moduli are $1+O_z(e^{-c_z n})$. The remaining moduli
+are uniformly separated from one and their sum in powers greater
+than $C_z\log n$ is bounded by a polynomial in $n$ times an exponential
+in the power~\cite[Theorems~1--2]{PW}. We use the local spectral
+transport of~\cite[Section~9]{PW} and its pure-phase identification
+in~\cite[Sections~12 and 15]{PW} only in the plane argument.
+
+Write $iL$ for the purely imaginary period, and set $D=L$ above the
+transition and $D=L/2$ below. Put $\Omega=iD$ above and
+$\Omega=5/2+iD$ below. In this subsection $[t]$ denotes
+\[
+ [t]=\sin(\pi t/5)\prod_{k\ge1}
+       (1-q^k e^{2\pi i t/5})(1-q^k e^{-2\pi i t/5}),
+ \qquad q=e^{2\pi i\Omega/5}.
+\]
+The critical convention is $q=0$. In particular $q$ is real and has the
+sign of $z-z_c$. The coordinate formulas of~\cite[Section~2.1]{PW} are
+\[
+ F=\frac{[2]}{[1]},\quad z=F^5,\quad
+ r(t)=-\frac{[t-2][t+2]}{F[t]^2},\qquad
+ 1-r(t)=F\frac{[t-1][t+1]}{[t]^2},\quad C=-r'(2)>0 .
+\]
+The symbol $F$ denotes this scalar ratio within the present section.
+Define $a(t)=r(t+2)$, $b(t)=r(t-2)$ and
+\[
+ T(t)_{A,B}=\one_{\{A\cap B=\varnothing\}}
+ (\sqrt z\,r(t))^{|A|+|B|}
+ a(t)^{|A\cap RB|}b(t)^{|B\cap RA|},
+ \qquad Y(t)=\frac{T(t)}{(r(t)-1)^n}.
+\]
+In particular $T(1)=H_n(h)$, $T(2)=R^{-1}$. On a joint eigenline write
+$y(t)$ for the eigenvalue of $Y(t)$. The five-step and adjoint identities are
+\[
+ y(t+2)y(t-2)=1+y(t),\qquad
+ y(-\bar t)=\overline{y(t)},\qquad y(t+5)=y(t).
+\]
+For $q\ne0$ there is also the period $\Omega$. These are meromorphic
+identities. At zero nome they follow by continuation of the finite
+matrices.
+
+\subsection{The two derivatives of the pressure}\label{sec:pressure}
+The exact pressure formula~\cite[(9), Section~3.2]{PW} is
+$p=\log(Cz)+g$, with $g$ the regular part at $t=1$ of the sum of strip
+Green functions in $1/2<\Re t<2$. For the source at $1$ the regular
+part is $\log(2\sin(\pi/3)/\kappa)$, $\kappa=2\pi/3$. The other sources
+are at heights $jD$, $j\in\mathbb Z\setminus\{0\}$, with real part $1$
+except for odd $j$ below the transition, when it is $3/2$.
+Pressure is Lipschitz in $t_0$ with constant one by the finite-volume
+particle bound, so this also determines $p(0)$.
+
+The product gives $Cz=[0]'[2]^2/[1]^3$. For $j=1,2$ let
+$u_j=\cos(2\pi j/5)$ and put $u_0=1$, reading the factor at zero
+as the derivative there. The first two coefficients of the logarithm
+of each product relative to its value at $q=0$ are $-2u_j$ and
+$-2u_j-\cos(4\pi j/5)$. They come from the first two product factors.
+Consequently
+\[
+ t_0=\ath q+O(q^2),\qquad
+ \log(Cz)=\log(Cz)|_{q=0}+\rho t_0-\tfrac52 q^2+O(q^3).
+\]
+For the quadratic coefficient subtract $\rho$ times the coefficients
+of $5\log([2]/[1])$ from those of $\log([0]'[2]^2/[1]^3)$.
+All these series are convergent near zero and the inverse $q(t_0)$ is
+analytic there.
+
+Mapping the strip to the half-plane by $e^{i\kappa(t-1/2)}$ and
+expanding the two logarithms in the Green function gives the contribution
+of the image at height $jD$ as
+\[
+ 2\sum_{k\ge1}\frac{\sin(k\pi/3)\sin(k\theta_j)}{k}
+               (\mass^2)^{k|j|},\qquad
+ \theta_j=\begin{cases}2\pi/3& q<0,\ j\text{ odd},\\
+                         \pi/3&\text{otherwise}.\end{cases}
+\]
+Indeed $e^{-\kappa D}=|q|^{5/3}=\mass^2$.
+The two nearest first harmonics sum to $3\mass^2$ and the remainder
+is a convergent series starting at $\mass^4$. Thus
+\begin{equation}\label{eq:2}
+ p(t_0)=p(0)+\rho t_0+3|t_0/\ath|^{5/3}
+       -\frac{5t_0^2}{2\ath^2}+O(|t_0|^{8/3}).
+\end{equation}
+Peng and Wu~\cite[Section~20.1]{PW} already obtained the leading singular term
+$3|t_0/(5\sqrt5)|^{5/3}$. Here we retain the quadratic term as well.
+Convergence of the one-sided series in powers of $|t_0|^{1/3}$ justifies
+differentiating twice. In particular
+\[
+ p''(t_0)=\frac{10}{3\ath^{5/3}}|t_0|^{-1/3}-\frac5{\ath^2}
+           +O(|t_0|^{2/3}).
+\]
+The sign of the bounded term will give a literal lower bound in
+Theorem~\ref{th:response}.
+
+\subsection{Alternating rows and commutation}\label{sec:alt}
+We need normality also for rows with alternating offsets. We give the
+local verification for both signs of the nome. It also fixes the gauge
+for the current insertion later. Write $a,b,d,c$ for the bits of one
+face at $0,1,1+e^{i\pi/3},e^{i\pi/3}$, respectively. A side with both
+bits occupied is forbidden. With $t_i=t+\delta_i$ in column $i$, use
+the five weights of~\cite[(13)]{PW}
+\[
+ 1,\quad e(t_i),\quad d(t_i),\quad b(t_i)e(t_i)^2,\quad a(t_i)d(t_i)^2,
+ \qquad e(t)=i F^{3/4}\frac{[t-2]}{[t]},\quad d(t)=e(-t).
+\]
+The order is empty, single at $a$ or $d$, single at $b$ or $c$, double
+at $a,d$, double at $b,c$. Form the row by multiplication for prescribed
+bits and divide by $\prod_i(r(t_i)-1)$ to get $\mathcal Y(t)$.
+The factors $e(t)d(t)=\sqrt z\,r(t)$ recover $Y(t)$ at zero offsets.
+For offsets $0,5/2$ the adjoint is $\mathcal Y(-\bar t)$. The
+five-step identity holds by~\cite[(14)]{PW}. The period multipliers
+of the two single-site factors are reciprocal and cancel at the vertices.
+
+Multiplying an unnormalized face by $[t]$ and making a constant reciprocal
+change in the two single weights, squared on doubles, gives the following
+path matrix. The change cancels at each row vertex. With $x=2-t$ and
+spectators $c,b$ fixed, $X_i(x)$ changes the middle bit from $d$ to $a$.
+Its blocks for two vacant, unequal, and two occupied spectators are
+\[
+ \begin{pmatrix}
+ [2-x]&\sqrt F[x]\\ \sqrt F[x]&[2+x]
+ \end{pmatrix},\qquad F[1+x],\qquad F[1-x].
+\]
+In particular $X_i(0)=[2]I$ and $X_i(x)X_i(-x)=F^2[1+x][1-x]I$.
+For the latter, the remaining identity is
+$[2-x][2+x]-F[x]^2=F^2[1+x][1-x]$. The difference has common
+degree-two theta multipliers and vanishes at $0,1,-1$. A nonzero
+such function has exactly two zeros per parallelogram, by integrating
+its logarithmic derivative. Here $[x+5]=-[x]$ and
+$[x+\Omega]=-e^{-\pi i\Omega/5-2\pi ix/5}[x]$ by the product.
+At $q=0$ use continuity.
+
+\begin{lemma}\label{lem:face}
+For a fixed list of offsets the rows commute as $t$ varies. For the
+homogeneous and alternating lists they have a common orthonormal
+eigenbasis within each family.
+\end{lemma}
+\begin{proof}
+On four-bit paths, numbered $0,1,2,3$, we have
+\[
+ X_1(x)X_2(x+y)X_1(y)=X_2(y)X_1(x+y)X_2(x).
+\]
+Hold $y$ generic. Each nonzero summand of an entry depends on $x$
+through $[x+j][x+y+k]$ with the same $j+k\bmod5$ in that entry.
+In the indicated path orders the tables of residues are
+\[
+\begin{array}{c|c}
+ (0000,0010,0100)&\left(\begin{smallmatrix}1&3&1\\1&3&1\\3&0&3\end{smallmatrix}\right)\\[2pt]
+ (0001,0101)&\left(\begin{smallmatrix}4&4\\1&1\end{smallmatrix}\right)\\[2pt]
+ (1000,1010)&\left(\begin{smallmatrix}4&1\\4&1\end{smallmatrix}\right)\\[2pt]
+ (1001)&2
+\end{array}
+\]
+Indeed the shifts are $1$ for unequal spectators, $-1$ for both occupied,
+$0$ for a flip and $4a-2$ for an unchanged middle bit $a$ with both vacant.
+Sum the two shifts from the factors containing $x$ over each intermediate
+path. At $x=0,-y$ the difference of the products vanishes by inversion.
+Divide by $[x][x+y]$. The quotient is entire with multipliers $1$ and
+$\exp(-2\pi i(j+k)/5)$, hence bounded and constant, and zero unless
+the residue is zero. For the exceptional entry $(0100,0010)$ each
+side equals $F^2[x][x+y][1+y]$. Continuation gives the identity at
+all parameters.
+
+Fix the outer words $A,C$ of a two-row product. The matrix carrying an
+intermediate bit $B_i$ to $B_{i+1}$ across column $i$ is the entry of
+$X_2(x_i)X_1(y_i)$ between
+\[
+ (C_i,B_i,A_i,A_{i+1})\quad\text{and}\quad
+ (C_i,C_{i+1},B_{i+1},A_{i+1}),
+\]
+apart from scalar factors. The difference $d=x_i-y_i$ is independent of
+the offset. The identity just proved with $x=d$, $y=y_i$ moves $X_1(d)$
+on the input to $X_2(d)$ on the output and interchanges the two arguments.
+The extra matrices are generically invertible and cancel around the cyclic
+trace. Continue meromorphically. For the stated real lists the family is
+closed under adjoints, which proves the last assertion.
+\end{proof}
+
+At the alternating midpoint $u=5/4$ and even width,
+$u+5/2=-u\bmod5$. The two types of vertex factors on one column are
+$e(u)^2,d(u)^2$, in reverse order on its neighbor. Both are negative.
+The diagonal multipliers $r(u\pm2)$ are positive, since the two
+theta arguments in their numerators have opposite signs after reflection.
+Also $0<r(u)<1$ by the product formulas. Thus the diagonal sign
+$(-1)^{|A|}$ conjugates the midpoint matrix to a nonnegative matrix
+positive on every compatible pair. The denominator is $(1-r(u))^n$
+and passage through the empty column makes the square strictly positive.
+The product of the absolute vertex factors at a shared site is $z r(u)^2$.
+This accounts for the positive weights after rotation, including in a
+trace with a prescribed row word.
+
+We shall use the following strip bounds also at zero nome. In the two
+strips of half-width $1/2$ about real parts $0$ and $5/2$ the scalar
+moduli are at most $\phi$. Indeed the two center maxima are bounded by
+the boundary maxima, whose squares are bounded by one plus the opposite
+or same center maximum by the adjoint and five-step identities.
+In fact $|y(2+is)|^2=1+y(is)$ and
+$|y(1/2+is)|^2=1+y(5/2+is)$, with the other edges obtained by
+reflection. If $M$ is the larger center maximum, then $M^2\le1+M$.
+The possible poles lie outside these strips. At nonzero nome apply
+periodicity and at zero nome take the fixed-width limit. At a central
+point $t_i=0$ each normalized face has a zero of order at least one
+since its numerator has at worst a simple pole and $r-1$ a double pole.
+The order is therefore at least the width at the homogeneous origin
+and half the width at each alternating center. In $1/2<\Re t<2$
+possible poles are given by $t_i=\pm1$ modulo periods. The Green factors
+below remove them with their full possible multiplicities.
+
+\section{Signed winding on the critical lattice}\label{sec:b1}
+
+\subsection{The face and the path basis}\label{sec:b1.1}
+
+Draw the rhombus with corners $a,b,d,c$ counterclockwise from $0,1,1+e^{i\pi/3},e^{i\pi/3}$. The
+letters also denote the bits there. Nearest neighbors around the sides cannot both be occupied.
+Lift occupancies on sites of even coordinate sum to heights $1,3$ (occupied, vacant) and on
+sites of odd coordinate sum to $4,2$. The allowed edges are exactly the edges of $A_4$. Set
+$d_0=\phi,d_1=1$ and use
+\[
+ I=\one_{a=d},\qquad E=\one_{b=c}\sqrt{d_a d_d}/d_b .
+\]
+As a path matrix $E$ changes the middle bit with the two end bits fixed. The critical face in
+the positive path basis is $\phi I-E$. Its values on the empty, single $a,d$, single $b,c$,
+double $a,d$ and double $b,c$ types, respectively, are
+\[
+ \phi^{-1},\quad -\phi^{-1/2},\quad \phi,\quad 1,\quad 0 .
+\]
+Relative to the empty face the single factors are $-\sqrt\phi,\phi^2$. The allowed double factor
+is the product of the singles. Two corners of each kind at every interior vertex give $\phi^5$.
+Thus the sign on singles is an endpoint gauge. The ratio of the two graphical coefficients, in
+contrast, survives any common face gauge.
+
+The $I$ resolution joins side midpoints around $b$ and $c$, the $E$ resolution around $a$ and
+$d$. One way to see the loop convention is to multiply both resolutions by $(d_b d_c/d_a
+d_d)^{1/3}$, a boundary gauge. Each turn through angle $\theta'$ now has factor $(d_{\rm
+inside}/d_{\rm outside})^{|\theta'|/(2\pi)}$ with the inner label on the side toward which it
+turns. Indeed the two turns have magnitudes $2\pi/3$ for $I$ and $\pi/3$ for $E$. The paths
+enter and leave perpendicular to the edges and can be drawn as smooth disjoint arcs. Around a
+closed loop the signed turns sum to $\pm2\pi$. Summing its inner label $j$ given the outer $i$
+gives $\sum_{j:ij\ {\rm legal}}d_j/d_i=\phi$. Remove innermost loops first.
+
+Take a disc of faces with nonintersecting exterior caps on the boundary stubs except for a
+source and a sink. After attaching all caps, we require that the two marked stubs
+can be extended to infinity through the unbounded face by disjoint arcs avoiding the
+disc and the caps. In particular, a cap enclosing both stubs is excluded.
+Use the same turn convention on the caps. There is one
+open strand. With its two adjacent labels fixed and compatible, its total turn is fixed by its
+end tangents and the outer closure. The remaining label sum is a common factor times $\phi$ per
+closed loop. This specifies a planar contraction of the height tensors. The following numerator
+marks a strand \emph{before} summing the two resolutions. The resulting sum has signed weights.
+
+\subsection{Contours}\label{sec:b1.2}
+
+Let $A=\phi,B=-1$. For an edge midpoint $e$ put
+\begin{equation}\label{eq:3}
+ F_s(e)=\sum_{\cal C} A^{\# I}B^{\# E}\phi^{\#\text{closed loops}}
+ \one_{e\text{ on open strand}}\exp(-is\,{\rm turn}({\rm source},e)).
+\end{equation}
+The winding includes the exterior arcs it has traversed. There is no partition-function
+division. For $s=17/5$ or $23/5\bmod 6$,
+\begin{equation}\label{eq:4}
+ \sum_{e\in\partial f} F_s(e)\,\Delta z_e=0
+\end{equation}
+on every rhombus, with counterclockwise oriented edge vectors. Shared edges cancel, so the same
+holds for unions. At a single face with source on side 0, sink on 1 and an exterior cap on 2,3,
+the source value up to its initial phase is $A\phi+B=\phi$ and side 3 receives just the nonzero
+$B$ contribution.
+
+To prove~\eqref{eq:4}, fix the outside. If the source is already connected to the sink there is
+no contribution. Otherwise planarity leaves an entry, an adjacent exit and an exterior pair on
+the remaining adjacent sides. Indeed an arc between opposite sides would cut off one of the two
+routes to the outer boundary. Number the sides starting at the entry. First take edge vectors
+$1,u,-1,-u$ up to rotation, where $u=e^{i\theta}$ and $\theta=\pi/3$. Put $a_s=e^{i\pi s},
+w=e^{i(1-s)\theta}$. For exits 1 and 3 the two contour sums after the common factor is removed
+are
+\begin{equation}\label{eq:5}
+ (A\phi+B)(1+w a_s)-B(w+a_s),\qquad
+ (A+B\phi)(1-w)+A(w a_s-a_s^{-1}).
+\end{equation}
+For exit 1 the direct turn is $\theta-\pi$. The detour visits 3,2,1 at turns
+$\theta,-\pi,\theta-\pi$. For exit 3 the direct turn is $\theta$ and the detour visits 1,2,3 at
+$\theta-\pi,\pi,\theta$. These follow by closing the exterior pair with the short internal arc.
+The disjoint extensions put both marked endpoints on the unbounded side of this
+closed curve, fixing the sign of its turn. Starting at
+sides of the other parity replaces $(\theta,A,B)$ by $(\pi-\theta,B,A)$, interchanging the
+equations up to nonzero phase factors.
+
+The second equation requires $w=a_s^{-2}$, or $s=(6j-1)/5$. The first then reduces to
+\[
+ (a_s+1)(a_s^2+(\phi-1)a_s+1)=0.
+\]
+The five residues of $j$ give precisely $1,17/5,23/5\bmod 6$, with $s=1$ the tangent solution.
+In particular $2/3$ and $4/3$ fail the scalar rule. This is a necessity result for the scalar,
+pure-winding, one-strand cancellation with these resolutions. Already a single face tests both
+exterior pairings. Nor can the two coefficients both be nonnegative, since the forbidden $b,c$
+face requires $A+\phi B=0$. Even a legal empty face sees opposite signs. This leaves other
+defects and other representations open.
+
+\section{Thermal tightness on the plane}\label{sec:b2}
+
+The power of the pressure singularity can be used without paying a perimeter error on each
+observed triangle. We prove the reflection estimate since a torus with arbitrary periods does
+not have all the separating reflections one might want.
+
+Tile by equilateral triangles of integer side $l$, with sides along bonds. Give each site in a
+triangle weight $w_T$ equal to $1$ in the interior, $1/2$ in the relative interior of an edge,
+$1/6$ at a corner and zero elsewhere. The weights sum to one at each site, and $\sum_v
+w_T(v)=l^2/2=:a$ by counting a period cell. Put
+\[
+ X_T=\sum_v w_T(v)(\eta_v-\rho).
+\]
+For \emph{any periodic} assignment $h_T$ of finitely many real values, write $P({\bf h})$ for
+the pressure per vertex after multiplying by $\exp(\sum_T h_T X_T)$ at the critical activity.
+Then
+\begin{equation}\label{eq:6}
+ P({\bf h})-p(0)
+    \ \le\ {\rm avg}_{T}\,[p(h_T)-p(0)-\rho h_T].
+\end{equation}
+
+Here is a proof. In one of the three directions cut into bands one triangle high. Take a period
+parallel to the cuts and a perpendicular period of an even number $M$ of bands, both compatible
+with the pattern. Such periods exist after taking multiples since the perpendicular to a bond
+contains a lattice vector. On the torus write the sum as $\operatorname{tr}(B_1\cdots B_M)$ over
+the row words on the cuts. A band kernel includes half the unperturbed site weight at its two
+cuts and all its assigned triangle factors, including their fractions on the cuts. Edges along a
+cut may be checked twice. No edge jumps over a cut. Reflection in a cut fixes that row pointwise
+and produces the transposed kernel with the reflected outer row indexing. Schatten H\"older
+bounds the sum by
+\[
+ \prod_{j=1}^M \operatorname{tr}((B_j B_j^{\mathsf T})^{M/2})^{1/M}.
+\]
+The factors are the torus sums obtained by extending just band $j$ by repeated reflection. Two
+reflections in successive parallel cuts translate by twice the perpendicular spacing. This is
+why the perpendicular period was chosen even. Increase both periods through multiples. The
+pressure exists, independently of the compatible shape used at each step, by tiling and emptying
+boundary layers at a cost bounded by a constant times perimeter. We get an upper bound by the
+average pressure of the reflected patterns.
+
+Let $d$ be the fraction of unlike neighboring triangle pairs among all shared edges. The average
+one-triangle value distribution is preserved. All pairs across the chosen cuts now agree. Every
+other pair is copied within a band, with the same average total frequency of disagreement.
+Choosing the direction containing most disagreements gives mean new $d$ at most $2d/3$. Iterate
+separately on each resulting periodic pattern. To pass to the limit, partition into blocks of
+$k$ by $k$ coarse rhombi, averaging over block origins. The fraction of mixed blocks is at most
+$C k^2 d$ by connectivity and a union bound. For a pure block of value $h$, its free log
+partition sum per site differs from $p(h)-\rho h$ by at most $C/(kl)$ by tiling with that block.
+Assigning boundary sites to one block and changing their factors costs the same order. Mixed
+blocks have uniformly bounded pressure. Dropping interactions across blocks therefore bounds the
+excess above the right side of~\eqref{eq:6} by $C/(kl)+C k^2 d$. The constants may depend on the
+finite set of values. Iterate first and then increase $k$. This proves~\eqref{eq:6}.
+
+The following step recovers a \emph{single triangle} in the plane from~\eqref{eq:6}. For the
+critical plane law $\mu$, bias the choice of a mark $b_T\in\{0,1\}$ on every triangle
+conditionally on the configuration, independently given it, with probability $r_T$ of 1
+depending on that triangle. Use the same rule transported by lattice symmetries. Put
+$p_b=\mathbb E r_T$ and let $H_2$ be binary entropy. In a large union of period cells, compare
+the conditional law of the configuration given all these marks with the law weighted by $h b_T
+X_T$ on those triangles. The entropy loss, relative to the original marginal, is at most
+\[
+ \#\{T\}\,[H_2(p_b)-\mathbb E H_2(r_T)]
+\]
+by subadditivity of mark entropy and conditional independence. The original marginal has
+relative entropy $O(\text{perimeter})$ against the free critical law by the DLR property and
+boundary clearing. For each fixed pattern of marks, periodically repeat the whole box. Its
+finite free log partition sum is bounded above by volume times this periodic pressure plus
+$O(\text{perimeter})$, uniformly in the marks, by the same clearing estimate. The finite Gibbs
+variational inequality,~\eqref{eq:6} and division by the number of triangles thus give
+\[
+ \mathbb E[h r_T X_T]-H_2(p_b)+\mathbb E H_2(r_T)
+          \le p_b\,a\, [p(h)-p(0)-\rho h].
+\]
+Equivalently the same argument allows an arbitrary finite mark alphabet. In particular take
+$r_T$ to be the indicator of $X_T\ge y$ and $h>0$. Using $H_2(p_b)\le p_b(1-\log p_b)$ yields
+\[
+ \Pr(X_T\ge y)\le \exp(1-hy+a[p(h)-p(0)-\rho h]).
+\]
+Reverse the signs for the other tail. By~\eqref{eq:2} the bracket is $\le C |h|^{5/3}$ for all
+real $h$ (use Lipschitz continuity for large $h$). One can remove the additive constant in the
+exponent by the following moment argument.
+
+Taking $r_T=e^{hX_T}/(M+e^{hX_T})$ and $M\to\infty$ gives the exponential moment bound directly. Multiply the entropy inequality by $M$, use $H_2(p)=p(1-\log
+p)+O(p^2)$ and boundedness at fixed $l$. The surviving left side is $(\mathbb E
+e^{hX_T})\log\mathbb E e^{hX_T}$, giving $\log\mathbb E e^{hX_T}\le a[p(h)-p(0)-\rho h]$.
+Take $y=s l^{6/5}$, $s\ge0$. The exponential Markov inequality with
+$|h|$ a small constant times $(y/l^2)^{3/2}$ now gives
+\[
+ \Pr(|X_T|\ge s l^{6/5})\le 2\exp(-c_0s^{5/2}).
+\]
+In particular $\|X_T\|_{L^r}\le C_r l^{6/5}$ for each finite $r\ge1$.
+
+To get distributional tightness, approximate a smooth compactly supported $f$ at scale $N$ by
+constants on triangles with side a power of two in $[N,2N)$. Subdivide each triangle into four
+until side one. Boundary weights add exactly at each subdivision, as they are the fractions of
+the angle around the site. At side $l$ the change of constant from the parent is at most
+$C\|\nabla f\|_\infty l/N$. At most $C_f (N/l)^2$ such triangles occur, with the constant
+depending only on a fixed support box. Minkowski's inequality gives the scaled cost $C_r\|\nabla
+f\|_\infty(l/N)^{1/5}$, summable in the dyadic scales. The last replacement by actual vertex
+values costs $O(N^{-1/5})\|\nabla f\|_\infty$. Thus on each support box
+\begin{equation}\label{eq:7}
+ \|{\cal E}_N(f)\|_{L^r}\le C_r\|f\|_{C^1}.
+\end{equation}
+Apply~\eqref{eq:7} to a smooth cutoff times the Fourier basis of a larger box. The expected
+squared $H^{-s}$ norm is bounded for $s>2$ since $\sum_{k\in\mathbb
+Z^2}(1+|k|^2)^{-s}(1+|k|)^2<\infty$. Compact embedding and a countable exhaustion give tightness
+in $H^{-s}_{\rm loc}$ for every $s>2$, using a slightly smaller exponent first. All smooth-test
+moments are uniformly integrable. Limit laws inherit translations and the lattice point group
+by~\eqref{eq:7} and approximation of translations. This step does not supply arbitrary
+rotations.
+
+\groupentry{Critical transfer spectrum and thermal response}
+\section{Normalization of the five-step relation}\label{sec:b3}
+
+Use the physical matrix $H=H_n(h)$ and the commuting transfer $Y$ of Section~\ref{sec:setup}. We
+work in the coordinates
+\[
+ \kappa=2\pi/3,\quad u=5/4,\quad t=u+i x/\kappa,\quad
+ \alpha=\pi/3,\quad \beta=\pi/6,\quad c=\cos\beta=\sqrt3/2.
+\]
+In the strip computations $c$ always denotes the geometric factor $\vel$.
+We write out the central charge as $4/5$. The original strip $1/2<\Re t<2$ becomes $|\Im x|<\pi/2$. The physical evaluation $t=1$
+corresponds to $x=i\beta$. Write $J^\#(x)=\overline{J(\bar x)}$, $J^\pm(x)=J(x\pm i\alpha)$.
+
+For a joint eigenline of $Y(t)$ put $Y_A(x)=y(t)$, $Y_B(x)=y(t+5/2)$. By the adjoint and
+five-step identities, $Y_B=Y_A^\#$ and
+\begin{equation}\label{eq:8}
+ Y_A^+Y_A^-=1+Y_B,\qquad Y_B^+Y_B^-=1+Y_A.
+\end{equation}
+We use a scalar $P$ with poles matching the possible poles of $Y_A$. First at criticality set
+\[
+ p_1(x)=-\frac{\sin(\pi t/3)}{\sin(\pi(t-1)/3)},\qquad
+ p_2=p_1^\#,\qquad P=p_1^n .
+\]
+In these formulas $p_2(x)$ uses $5/2-t$ in place of $t$. Thus $p_1^+p_1^-=p_2$, and conversely.
+At nonzero nome let $D$ be the height from Section~\ref{sec:setup}. Put
+\[
+ A_0=\kappa D/2,\qquad \mass=e^{-A_0}=|q|^{5/6}.
+\]
+Replace $P$ by
+\begin{equation}\label{eq:9}
+ P(x)=\prod_{j\in\mathbb Z} p_{\epsilon_j}(x-2j A_0)^n ,
+ \qquad
+ \epsilon_j=\begin{cases}2& q<0,\ j\text{ odd},\\1&\text{otherwise}.\end{cases}
+\end{equation}
+Indeed the additional half-period below criticality interchanges pole positions $1$ and $3/2$.
+The two limits of $p_1$ at the real ends are $e^{\pm 2\pi i/3}$, so $3\mid n$ gives normal
+convergence away from poles. The period is $2A_0$ above and $4A_0$ below. At $t=2$ the central
+factor is $(-1)^n$ and paired images multiply to one by unit boundary modulus and complex
+conjugacy. Each single log modulus is the strip Green function of its pole, by the two unit
+boundary values and decay at the ends. Hence~\eqref{eq:9} is the inverse pole removal of
+\cite[Sections~3.1--3.2]{PW} up to a unit constant. In particular, with $F=Y_A/P$ and $d=1/P$,
+\begin{equation}\label{eq:10}
+ |F|\le\phi\quad (|\Im x|\le\pi/2),\qquad
+ F^+F^-=F^\#+d^\#,\qquad
+ |F(i\beta)|=|\lambda(H)|e^{-np(h)} .
+\end{equation}
+Here $\lambda(H)$ is the eigenvalue on the chosen line. At criticality this evaluation including phase is
+$F(i\beta)=\lambda(H)e^{-np(0)}$ on every line. Indeed $p_1$ has
+residue $-\sqrt3/\kappa$ at $t=1$, while the coefficient of
+$(t-1)^{-n}$ in $Y$ is $H/(-Cz_c)^n$ by the formula for $1-r$.
+Similarly $F(-i\pi/2)$ is the eigenvalue of $R^{-1}$ since
+$p_1(-i\pi/2)=-1$. For the Perron line $F(i\beta)>0$ and
+$F(-i\pi/2)=1$. The sign follows from the Laurent coefficient in~\cite[Section~2]{PW}, since
+each mirrored pair contributes a positive factor at real $t=1$. At criticality these facts
+follow also by taking the fixed-width limit from either side. The trigonometric $Y$ has finite
+limits at the two real ends of the $x$-axis by the formula for $T(t)$, and the limits are $\phi$
+or $-1/\phi$ by the original five-step identity.
+
+The off-center pole causes a phase error. For real $x$,
+\[
+ a(x)=\log|p_1(x)|=\atanh(c/\cosh x)
+           \asymp e^{-|x|}.
+\]
+At the positive end, after division by $e^{2\pi i/3}$, $p_1$ is
+$(1-e^{5\pi i/6-x})/(1-e^{\pi i/6-x})$. The leading log term is $\sqrt3 e^{-x}$, real. At the
+negative end use conjugation. Consequently a branch of the phase relative to the appropriate end
+constant on each half-axis is bounded by $C a(x)^2$. With $S(x)=\sum_j a(x-2j A_0)$, using just
+$j=0$ at criticality, this gives
+\begin{equation}\label{eq:11}
+ d_0(x):=|d(x)|=e^{-n S(x)},\qquad
+       |d(x)-d_0(x)|\le C n S(x)^2 e^{-n S(x)}\le C'/n .
+\end{equation}
+The phase estimates are pointwise. They do not assert a small variation of a continuous
+logarithm of $P$ across its pole.
+
+\section{The Perron branch and the cylinder correction}\label{sec:b4}
+
+\subsection{A contraction with no assumption on zeros}\label{sec:b4.1}
+
+Let $K$ be convolution on the real line with
+\[
+ K(x)=\frac{1}{4\alpha\cosh(\pi x/(2\alpha))}.
+\]
+It has mass $1/2$ and Fourier transform $1/(2\cosh(\alpha\xi))$ in the convention $e^{-i\xi x}$.
+It is the harmonic measure on \emph{each} boundary of $|\Im x|<\alpha$ evaluated in the middle.
+We use the same convolution on periodic functions. Let $U$ be the unique bounded real solution
+\begin{equation}\label{eq:12}
+ U=K*\log(e^U+d_0).
+\end{equation}
+Iteration is a contraction by $1/2$ and $0\le U\le\log\phi$ by comparison with constants.
+Throughout, a kernel next to a function with $*$ denotes convolution.
+
+We claim that for all sufficiently large $3\mid n$, on either side close to the critical point
+and at it, the normalized Perron eigenfunction on the real axis is $F=e^g$ with
+\begin{equation}\label{eq:13}
+ g=K*\overline{\operatorname{Log}(e^g+d)},\qquad
+                  \|g-U\|_\infty\le C/n .
+\end{equation}
+Here and below $\operatorname{Log}$ has argument in $(-\pi,\pi)$. On the ball of radius $1/10$
+about $U$, the map in~\eqref{eq:13} is a strict contraction for large $n$, uniformly in the
+period. In fact $e^g$ has real part at least $e^{-1/10}\cos(1/10)$ and $d$ is within $C/n$ of
+$[0,1]$. Thus $|e^g/(e^g+d)|\le 1+O(1/n)$ there. Its displacement at $U$ is $O(1/n)$. This
+proves the estimate for the fixed point. We must still identify the matrix eigenvalue with this
+solution.
+
+Start at a fixed nonzero small nome of the chosen sign. The strip estimate~\cite[Section~3.3,
+(11)]{PW} and the separated eigenvalue counts give zero-freeness and $|F|\to1$ uniformly on the
+closed full strip for the Perron line. On a compact period cell of the smaller strip the
+function tends to 1. Indeed every normal limit of modulus one is constant, and at $x=i\beta$ it
+is positive. Also $U\to0$ by~\eqref{eq:12} and the positive minimum of $S$. Thus a single
+periodic log $g$ exists on $|\Im x|\le\alpha$, small there. Taking logs in~\eqref{eq:10} on the
+center line gives
+\begin{equation}\label{eq:14}
+ g(x+i\alpha)+g(x-i\alpha)
+                    =\overline{\operatorname{Log}(e^{g(x)}+d(x))}.
+\end{equation}
+The integer ambiguity vanishes by smallness. The middle evaluation of this holomorphic function
+is exactly~\eqref{eq:13}, by harmonic measure for both real and imaginary parts.
+
+Now continue toward zero nome at fixed sufficiently large $n$. The Perron line depends
+continuously on the physical weights by simplicity. Values after pole removal are continuous as
+well, by the local meromorphic formulas and Cauchy's integral formula across removable points.
+As long as the branch satisfies~\eqref{eq:14}, is zero-free on this smaller closed strip and
+stays within $1/10$ of $U$ on the real line in log coordinates,~\eqref{eq:13} improves that
+radius to $C/n$. The full-strip bound~\eqref{eq:10} and $|F(x)+d(x)|\ge 1/2$ then give $|F(x\pm
+i\alpha)|\ge1/(2\phi)$. The minimum principle for a zero-free periodic function gives that lower
+bound on the entire smaller strip. No zero can enter, the winding number stays zero and the
+integer in~\eqref{eq:14} is locally constant. These conditions are open and closed up to any
+finite period. For continuity of~\eqref{eq:12} on varying finite periods, rescale the period to
+one and use continuous dependence of the periodized kernel in $L^1$ and the uniform contraction.
+This proves the assertion up to arbitrarily large periods. At the critical endpoint pass locally
+to the limit at fixed $n$. The lower modulus bound persists. The bounded real-line logs converge
+locally with their branches fixed by the neighborhood of $U$, and convolutions pass by dominated
+convergence, or by iteration of the uniform contractions. This proves~\eqref{eq:13}.
+
+Write $\ell=\operatorname{Log}(1+d e^{-g})$ on the real line. It satisfies $|\ell|\le C d_0$.
+Separating real and imaginary parts of~\eqref{eq:13} gives the holomorphic continuation
+\begin{equation}\label{eq:15}
+ g(x)=(R_0*\Re\ell)(x)-i(R_1*\Im\ell)(x),\quad
+ R_0(x)=\frac{\sqrt3}{\pi}\frac{\sinh 2x}{\sinh 3x},\qquad
+ R_1(x)=\frac{\sqrt3}{\pi}\frac{\sinh x}{\sinh 3x}
+                 \qquad (|\Im x|<\alpha).
+\end{equation}
+The kernels have transforms $(2\cosh(\alpha\xi)\mp1)^{-1}$, respectively. For instance shift the
+Fourier integral up by $i\pi$ and sum the residues at $i\pi/3,2i\pi/3$ (for $R_1$ take the
+zero-frequency limit). Equivalently $R_0=\sum_{j\ge1} K^{*j}$ and
+$R_1=\sum_{j\ge1}(-1)^{j-1}K^{*j}$. On a closed interior substrip they decay as $O(e^{-|\Re
+x|})$ and $O(e^{-2|\Re x|})$. Uniformly near criticality, including at it, for each fixed
+compact in that strip,
+\begin{equation}\label{eq:16}
+ |g(x)|\le C\int_{\mathbb R}e^{-|y|}
+                           e^{-c_1 n e^{-|y|}}\,dy \le C'/n .
+\end{equation}
+In particular the finite-circumference correction to $\log\lambda_n$ is $O(1/n)$ throughout a
+two-sided neighborhood. This argument has not assumed a zero-free strip at criticality.
+
+\subsection{Evaluation of the amplitude}\label{sec:b4.2}
+
+At zero nome put $b_n=\log(\sqrt3 n)$. At $x=b_n+w$ the quantity $d$ tends locally uniformly on
+the real line to $D(w)=\exp(-e^{-w})$ by~\eqref{eq:11} and the end expansion. At $-b_n-w$ the
+same holds. By~\eqref{eq:12}--\eqref{eq:13}, iterating first finitely many times and using
+dominated convergence, the two translated logs tend to
+\[
+ V=K*\log(e^V+D)=R_0*L_*,\qquad L_*(w)=\log(1+e^{-e^{-w}-V(w)}).
+\]
+The function $V$ is increasing by iteration and has limits $0,\log\phi$ by the constant fixed
+point equations. $L_*$ is of bounded variation, by the same property of $D$ and $V$. Set
+\[
+ I_*=\int_{\mathbb R}e^{-w} L_*(w)\,dw.
+\]
+With $\epsilon=e^{-w}+V$, integrate $-\epsilon'L_*$ by the primitive of $\log(1+e^{-\epsilon})$.
+Further,
+$\int V' L_*=\int L_*' V$ by symmetry of $R_0$ and $V=R_0*L_*$. All terms are integrable by
+bounded variation and the end limits, and convolution gives smoothness. Thus
+\begin{equation}\label{eq:17}
+ I_*=\int_{\log\phi}^\infty\log(1+e^{-r})\,dr
+                        +\tfrac12\log^2\phi=\frac{\pi^2}{15}.
+\end{equation}
+For the last evaluation put $a=1/\phi$, $1-a=a^2$. The elementary dilogarithm identities
+$\operatorname{Li}_2(a)+\operatorname{Li}_2(a^2)=\pi^2/6-2\log^2\phi$,
+$\operatorname{Li}_2(a)+\operatorname{Li}_2(-a)=\operatorname{Li}_2(a^2)/2$
+and $\operatorname{Li}_2(-a)=-\operatorname{Li}_2(a^2)-\log^2\phi/2$
+follow by differentiating the reflection, duplication and $-x/(1-x)$ formulas from the power
+series, using $\sum k^{-2}=\pi^2/6$. Substitute the integral $-\operatorname{Li}_2(-a)$.
+
+Split~\eqref{eq:15} at zero, translating the two halves as above. The dominated convergence
+bound for $n R_0(x-b_n-w)\ell(b_n+w)$ on $w\ge-b_n$ is $C e^{-w}\exp(-c_2 e^{-w})$ on compact
+$x$-sets. The $R_1$ term vanishes in the limit. Using $R_0(y)\sim(\sqrt3/\pi)e^{-|y|}$ on the
+real axis, with the corresponding complex exponentials on substrips, yields
+\begin{equation}\label{eq:18}
+ n g(x)\longrightarrow \frac{\pi}{15}(e^x+e^{-x})
+                         \qquad (|\Im x|<\alpha) .
+\end{equation}
+The convergence is locally uniform. The same real-axis asymptotic holds for $nU$,
+using~\eqref{eq:12} and its $R_0$ form. Evaluation at $i\beta$ proves~\eqref{eq:1}.
+
+\subsection{The thermal scaling window}\label{sec:b4.3}
+
+Define the centered scaled log root
+\[
+ B_n(s)=n\{\log\lambda_n(s n^{-6/5})-\log\lambda_n(0)
+                                      -n\rho\,s n^{-6/5}\}.
+\]
+Then for every fixed real $s\ne0$ put $r=|s/(5\sqrt5)|^{5/6}$. We have
+\begin{equation}\label{eq:19}
+ \begin{aligned}
+ B_n(s)&\longrightarrow B(s)=3r^2+J(r)-\pi\sqrt3/15,\\
+ V_r&=K*\log(e^{V_r}+e^{-2\sqrt3 r\cosh w}),\\
+ J(r)&=\frac{2\sqrt3 c r}{\pi}\int_{\mathbb R}
+        \cosh w\,\log(1+\exp(-2\sqrt3 r\cosh w-V_r(w)))\,dw .
+ \end{aligned}
+\end{equation}
+At zero take $B(0)=0$. Indeed $n e^{-A_0}\to r$. At $A_0+w$ the two nearest terms of $nS$ have
+sum tending to $2\sqrt3 r\cosh w$, the others are $O(n e^{-3A_0})$ on compacts. This also holds
+at $-A_0+w$, irrespective of the alternation in~\eqref{eq:9}. Use~\eqref{eq:11} and the
+contractions to get $V_r$ at either end. In~\eqref{eq:15} on the positive half-line use
+$w=y-A_0$. For $w\ge-A_0$ an integrable bound is $C_r e^{-w}\exp(-c_r e^{-w})$ from the central
+image alone. On the negative half-line reflect. The two leading kernel factors at $i\beta$ and
+the evenness of $V_r$ give exactly $J(r)$. The bulk part follows from~\eqref{eq:2}.
+
+The functions $B_n$ are convex by the positive path sums for powers of the transfer.
+By~\eqref{eq:2}, \eqref{eq:16} and Lipschitz continuity for large $|h|$ (both $\log\lambda_n/n$
+and $p$ have slopes in $[0,1]$),
+\begin{equation}\label{eq:20}
+ |B_n(s)|\le C(1+|s|^{5/3})
+\end{equation}
+for all real $s$ and large $n$. Thus the limit is continuous at zero and convergence is locally
+uniform by convexity. The expression~\eqref{eq:19} is real analytic for $r>0$. Around any such
+$r$, the drive is holomorphic in the sup norm for complex parameter with real part bounded
+below, and the same log contraction works near the real fixed point. Its iterates are locally
+uniformly convergent and the integral is dominated by a multiple of $\cosh w\,e^{-c_r\cosh w}$.
+Also $J(r)\to0$ at infinity. In particular $B$ is even and cannot be affine on any open positive
+interval.
+
+\section{Separation and quantization at the physical point}\label{sec:b5}
+
+The cylinder response requires a gap uniform on the scale $1/n$. Throughout this
+section $q=0$. To prove that all other roots have modulus at most $\lambda_n(0)e^{-b/n}$ for
+some $b>0$ and all large $3\mid n$, suppose to the contrary that a sequence of non-Perron joint
+lines satisfies
+\begin{equation}\label{eq:21}
+ n\log |F(i\beta)|\ \longrightarrow\ \pi\sqrt3/15 .
+\end{equation}
+It suffices to rule this out, by~\eqref{eq:1} and Perron domination. In~\eqref{eq:10} we omit
+the sequence index on $F,d$. We first transfer near equality from the physical point to the
+positive majorant at the center. A bound for the product $F F^\#$ at the center alone would not
+justify this transfer.
+
+\subsection{End estimates for a single line}\label{sec:b5.1}
+
+Let $W$ be the bounded harmonic extension of $\log^+|F|$ from the two edges of the full strip.
+Put $Q=W-\log|F|\ge0$, $E_0=Q(i\beta)$. The function $Q$ is superharmonic. We will prove
+\begin{equation}\label{eq:22}
+ \begin{aligned}
+ E_0&=O(n^{-1}),\\
+ W(x+iy)&\le C_\delta e^{|x|}/n
+             \quad (x\in\mathbb R,\ |y|\le\pi/2-\delta).
+ \end{aligned}
+\end{equation}
+In the $t$ coordinate the two edge squared moduli are $1+y_0(is)$ and $1+y_0(5/2+is)$, where
+$y_0$ denotes the original scalar eigenvalue $y(t)$ and $s=x/\kappa$. This follows
+from~\eqref{eq:8} and the adjoint relation. In the narrow strips of half-width $1/2$ about
+$0,5/2$ the modulus of $y_0$ is at most $\phi$. Set $a_0(x)=e^{-|x|}$.
+
+On a disk of radius $\kappa/32$ centered at $x\pm i\alpha$ the area mean of $Q$ is at most $C
+E_0/a_0(x)$. Indeed at every point of its circle a disk of twice the radius contains the first
+disk and stays inside the full strip. Super-mean gives a lower bound there by one quarter of the
+desired mean. Outside the first disk compare with a constant times the mean times the strip
+Green function with pole at its center. This function is uniformly bounded on the circle,
+vanishes at the edges and tends to zero at the ends. At $i\beta$ it is bounded below by $c_3
+a_0(x)$ by the map $z\mapsto e^z$ to the right half-plane. The evaluation point is outside both
+disks. This proves the area estimate, also in the presence of log singularities.
+
+Take $w_0=-1/4+is$ or $9/4+is$ in $t$ coordinates. On the disk of radius $1/32$ there,
+$|y_0(w)y_0(w+1)|\le1+\phi$ by fusion. In the second factor use $w+1$ in the first case and
+$4-\bar w$ in the second, by the adjoint relation. They run over the disks just treated. On them
+$\log |P|\ge c_4 n a_0(x)$ by the Green function formula, or the sine quotient and compactness
+away from the edges. Sub-mean for $\log|y_0|$ gives
+\[
+ \log |y_0(w_0)|\le C-c_4 n a_0(x)+C E_0/a_0(x).
+\]
+Reflection gives the other sides $1/4,11/4$ too. On these four lines a bound for the modulus is
+\[
+ B_*(x)=C\big[\one_{a_0(x)<C_1\sqrt{E_0/n}}
+                                     +e^{-c_5 n a_0(x)}\big].
+\]
+Indeed elsewhere the negative term absorbs the last error. Poisson comparison for the modulus in
+the two strips of width $1/2$ bounds the center values by $C(e^{-3|\cdot|}*B_*)(x)$. Since
+$\log^+|F|$ on the edges is at most half the modulus of the corresponding center value, a second
+Poisson comparison gives
+\[
+ W(i\beta)\le C\int e^{-|x|} B_*(x)\,dx
+                 \le C\sqrt{E_0/n}+C/n .
+\]
+By~\eqref{eq:21}, $E_0\le W(i\beta)+O(1/n)$, proving the first bound in~\eqref{eq:22}.
+Translation of the last kernel to any $x+iy$ in the indicated substrip costs at most $C_\delta
+e^{|x|}$. This proves the second bound.
+
+\subsection{The only possible leading harmonics}\label{sec:b5.2}
+
+On every fixed compact substrip rectangle $F$ has no zero for large $n$. A zero would make
+$Q(i\beta)$ at least the Green function of that zero evaluated at $i\beta$, bounded below there
+by a positive constant. This comparison follows by subtracting the Green function and using the
+minimum principle. On compact sets $nQ$ is now bounded by Harnack using a slightly larger
+connected rectangle. More precisely any limiting positive harmonic function of $nQ$ is at most
+$C_\delta e^{|\Re x|}$ on $|\Im x|\le\pi/2-\delta$ by the half-plane Harnack inequality based at
+$i\beta$. These statements and~\eqref{eq:22} bound $n\log|F|$ locally and control the growth of
+its limiting harmonic functions.
+
+A holomorphic log based at zero therefore has oscillation $O(1/n)$ on each compact, by interior
+gradient estimates on its real part. Equation~\eqref{eq:10} at zero gives
+$F(0)^2=\overline{F(0)}+O(1/n)$, so after taking a subsequence $F(0)=\omega+O(1/n)$ with
+$\omega^3=1$. On an exhaustion choose the log of $F/\omega$ small at zero. Take a further
+locally uniform limit $G$ of $n\log(F/\omega)$. On the overlap of the strips, $d$ decays
+exponentially on compacts and
+\[
+ G^++G^-=G^\# .
+\]
+The real part of $G$ has the growth bound above. The complex-valued function $G$ on each closed
+interior substrip has the same bound, by the gradient estimate and integrating along a
+horizontal segment and then a bounded vertical segment.
+
+Split $G$ into its $\#$-real and $\#$-imaginary components $(G+G^\#)/2$ and $(G-G^\#)/(2i)$.
+Their respective recurrences have signs $+$ and $-$ on the right. Each recurrence extends the
+function holomorphically by successive shifts of $i\alpha$. Substitution three times gives
+antiperiod $3i\alpha$ for the plus equation and period $3i\alpha$ for the minus equation. Growth
+on a whole period strip follows from the recurrence using compact interior ranges of imaginary
+part of the original strip. Thus both are $2\pi i$-periodic with growth $O(e^{|\Re x|})$. Their
+Laurent expansions in $e^x$ use only powers $-1,0,1$. Substitution leaves
+\[
+ G(x)=b_+e^x+b_-e^{-x},\qquad b_\pm\in\mathbb R .
+\]
+In particular $\Re G(i\beta)=cG(0)$. By~\eqref{eq:18},~\eqref{eq:21} we get
+\begin{equation}\label{eq:23}
+ n(U(0)-\log|F(0)|)\longrightarrow0.
+\end{equation}
+
+\subsection{Propagation of a defect and simplicity}\label{sec:b5.3}
+
+On the center line, Poisson comparison for $\log|F|$ in the strip of half-width $\alpha$
+and~\eqref{eq:10} give
+\[
+ \log|F|\le K*\log(|F|+d_0)\le U .
+\]
+For the last inequality iterate the increasing map starting with the constant $\log\phi$. Log
+zeros in the comparison can be handled by truncation from below of the boundary data. Put
+$\Delta=\min(1,U-\log|F|)$. By the mean-value bound for $\log(e^t+d_0)$ on $[U-1,U]$ and
+$U\ge0$,
+\begin{equation}\label{eq:24}
+ \Delta\ge K*\left(\frac{\Delta}{1+e\,d_0}\right).
+\end{equation}
+Truncation on the left is valid since the right side is at most $1/2$.
+
+For every fixed $C_0$,
+\begin{equation}\label{eq:25}
+ \sup_{|x|\le b_n+C_0}\Delta(x)\longrightarrow 0 .
+\end{equation}
+Here are details of the propagation in~\eqref{eq:24}. A fixed positive defect would persist on
+an interval of fixed length by bounded derivatives of $F$ and $U$ on the real line (Cauchy
+estimates and~\eqref{eq:12}), using $e^U-|F|$ to avoid log zeros. Reflect $x$ if necessary. We
+can take the interval $[b,b+l]$ with $0<b\le b_n+C_0+1$, $l>0$ fixed, since compact points
+already have vanishing defect. The step density $\nu(t)=e^t K(t)$ is a probability by the
+transform of $K$, with positive mean by symmetry of $K$ and finite first moment. Let $S_j$ be
+its walk from zero and $\tau$ its first passage to $[b,\infty)$. It is finite almost surely.
+Iterating~\eqref{eq:24} up to $\tau$ or a deterministic cutoff and discarding the unhit terms
+gives
+\[
+ \Delta(0)\ge\mathbb E\left[
+        e^{-S_\tau}\Delta(S_\tau)
+        \exp\!\left(-e\sum_{j=1}^\tau d_0(S_j)\right)\right].
+\]
+Indeed the exponential tilt telescopes, and $1/(1+y)\ge e^{-y}$. The chance of landing in
+$[b,b+l]$ is bounded below independently of $b$, since on the positive half-axis $\nu(t)$ is
+comparable to $e^{-t/2}$, so the conditional chance given a jump over any remaining distance is
+bounded below. Before the hit, the expected sum of $d_0$ is bounded by
+\[
+ \int_{-\infty}^b e^y R_0(y) \exp(-c_1 n e^{-|y|})\,dy\le C(C_0).
+\]
+The density here is the unrestricted walk potential $\sum_{j\ge1}\nu^{*j}=e^y R_0(y)$. At
+negative $y$ it decays as $e^{2y}$, and at positive $y$ substitute $n e^{-y}$. The hit itself
+costs at most one. Markov's inequality leaves a fixed positive probability of both landing in
+the interval and having bounded sum. Hence $\Delta(0)\ge c_6 e^{-b}\ge c_7/n$,
+contradicting~\eqref{eq:23}. This proves~\eqref{eq:25}.
+
+We now verify that $F$ is uniformly close on the real axis to the \emph{positive} $e^U$.
+Translate by $b_n$ or by $-b_n$ and take locally uniform limits on the full open strip.
+By~\eqref{eq:25} their center moduli equal the translated limits $e^V$ or its reflection. The
+Poisson inequality giving~\eqref{eq:24} is an equality in the limit in the following sense. If
+the limiting phase were nontrivial on any real interval, $|F+d|$ there would be strictly smaller
+than $|F|+d_0$ by a fixed amount on a smaller interval, since the limiting drive is strictly
+positive. Its Poisson integral would leave a positive defect at the translated origin. Thus the
+limits on the center line are positive. They are zero-free on $|\Im x|\le\alpha$, because the
+identity theorem gives $F_{\rm lim}=F_{\rm lim}^\#$ from reality there, and~\eqref{eq:10} at a
+real point gives nonzero boundary product. For interior zeros one can use~\eqref{eq:15} applied
+to the limit $V=R_0*L_*$, whose exponential is zero-free in the open smaller strip.
+
+For translates with $b_n-|x|\to+\infty$, the limiting modulus on the center line is one
+by~\eqref{eq:25},~\eqref{eq:12} and vanishing drive on translated compacts. A limit $f$
+satisfies $f f^\#=1$ and $f^+ f^-=1/f$ in the common domain. It has no zeros and extends with
+period $3i\alpha$ by this recurrence. It is bounded, since the original full strip has width
+$3\alpha$ with bound $\phi$, and the continuation fills its boundary. Hence it is a cube root of
+unity. Only 1 can occur, by continuity from the two transition regions. Indeed, a sequence
+between a different root and the positive limiting values would have an accumulation value
+outside the three roots and the positive real axis. Equivalently take the first points reaching
+a fixed small angular separation from 1, using~\eqref{eq:25} to exclude zero.
+
+For translates with $|x|-b_n\to+\infty$, all limits are constants $\phi$ or $-1/\phi$. Indeed
+$P\to1$ on interior compact sets, and $Y_A$ is bounded on arbitrary translated compacts of the
+whole plane. To see the latter use the original bounded strips,~\eqref{eq:10}, the reflected
+strip and the real period 5 in $t$. On those translated sets the sine quotient is $1+o(1)$ after
+taking its $n$-th power there in the appropriate principal strip. Poles lie at bounded $\Re x$.
+Liouville and~\eqref{eq:8}, or the original five-step identity, prove the assertion. The
+negative constant is impossible by continuity from the positive transition limit, since an
+intermediate point of real part zero could have neither type of limit. Also $U\to\log\phi$ there
+by the constant-drive contraction. This proves uniform closeness on the center line.
+
+These same compactness cases show that for large $n$ there are no zeros on $|\Im x|\le\alpha$,
+since all translated limits there are zero-free. The log with small argument on the real line is
+bounded on this strip for each such $n$ by the constant limits at the two ends. In~\eqref{eq:14}
+the integer is zero by evaluation at the positive end, where $F\to\phi$ for each such width.
+Hence it solves~\eqref{eq:13} in the contraction ball. It coincides with the Perron solution, in
+particular at $i\beta$. This contradicts Perron simplicity and proves the asserted $b/n$
+separation in log modulus.
+
+\subsection{A contour restriction on the low levels}\label{sec:b5.4}
+
+We evaluate a logarithmic contour integral at a fixed spectral coordinate before taking an end
+limit. This gives a congruence for each coefficient $b_\pm$ itself, without interchanging the
+scaling limit and an integral across a moving set of zeros.
+
+For any sequence with $\log |F(i\beta)|\ge-C/n$, Sections~\ref{sec:b5.1}--\ref{sec:b5.2} still
+apply up to and including the formula for $G$. The only change in~\eqref{eq:22} is the constant
+in $E_0\le W(i\beta)+O(1/n)$. Pass to a subsequence with fixed limiting phase
+$\omega=e^{i\theta}$, $\theta=0,\pm 2\pi/3$, and fixed common end value $d_\infty$ of $Y_A$.
+Indeed the sine quotients for $r(t),r(t\pm2)$ all tend to $-1/\phi$ at both ends. Thus the
+normalized limiting matrices at the two ends are identical. Write
+\[
+ b_\pm=(\pi/15) j_\pm .
+\]
+Then $j_\pm\le1$ by $\log|F|\le U$ on the entire real axis,~\eqref{eq:18} for $U$, and sending
+the real argument to either infinity \emph{after} taking the compact limit. The result is
+\begin{equation}\label{eq:26}
+ \begin{array}{c|cc}
+ j_\pm \pmod {15} &\theta=0 &|\theta|=2\pi/3\\ \hline
+ d_\infty=\phi &1&11\\
+ d_\infty=-1/\phi &4&14
+\end{array}
+\qquad                    j_+-j_-\in30\mathbb Z .
+\end{equation}
+
+At the right end
+use $x=-s$, and at the left use $x=s$, in both cases $\Re s<0$. Put $f(s)=Y_A(x)$, $k(s)=Y_B(x)$
+and use subscripts $\pm$ for shifts by $\pm i\alpha$ in $s$. These functions are holomorphic on
+the half-plane and $f_+ f_-=1+k$, $k_+ k_-=1+f$. All poles of the original trigonometric
+functions lie on $\Re s=0$. On a vertical segment from $s-i\alpha$ to $s+i\alpha$ free of zeros
+use continuous logs $L=\log f,T=\log k$. At endpoints under consideration take $f(s),k(s)$ off
+$(-\infty,-1]$. We claim that
+\begin{equation}\label{eq:27}
+ \begin{aligned}
+ Z(s)={}&\int_{s-i\alpha}^s(L\,dT_+ +T\,dL_+)
+          +L T_-+T L_-\\
+         &-\operatorname{Li}_2(-f)-L\operatorname{Log}(1+f)
+          -\operatorname{Li}_2(-k)-T\operatorname{Log}(1+k)
+                 \quad\bmod 2\pi^2\mathbb Z
+ \end{aligned}
+\end{equation}
+has the same value at any two such evaluation points. Only the two displayed principal logs and
+the dilogarithms use the slit-plane convention.
+
+Here are the details of the contour deformation. For a path $P$ from
+$a$ to $b$ write $H,K$ for logarithms of $h,k$ prescribed at the
+endpoints and put
+\[
+ [h,k]_P=\int_P H_{\rm cont}\,d\log k
+          -(H_{\rm cont}(b)-H(b))K(b).
+\]
+Continue from the prescribed initial value. Work first modulo
+$2\pi^2\mathbb Z$. Splitting a path or multiplying second arguments
+is additive and
+$[h,k]_P+[k,h]_P=\Delta_P(HK)$. Indeed expansion leaves only
+products of log jumps, in $4\pi^2\mathbb Z$. For a small positive loop
+about a zero of one entry, of order $m$, the contribution is
+$\pm2\pi i m$ times the other logarithm there. If each entry is $-1$
+at zeros of the other this vanishes in the quotient. By excising the
+finitely many zeros inside a compact deformation, the symbol then
+depends only on the endpoints and prescribed logs in the half-plane.
+
+For $h,1+h$ the corresponding primitive is
+\[
+ \Phi(h,H)=\operatorname{Li}_2(-h)+H\operatorname{Log}(1+h).
+\]
+This follows by differentiation on the slit plane. A loop in the
+value plane about zero contributes zero, since $\log 1=0$ modulo
+$2\pi i$. A loop about $-1$ contributes zero modulo $2\pi^2$. Hence
+$[h,1+h]_P=\Delta_P\Phi(h,H)$ even across cuts. For the pairs
+$(f,k_+),(k,f_+)$ each function is $-1$ at zeros of its partner
+by fusion. For example $f=0$ implies $1+k_+=f_{++}f=0$, and
+$k_+=0$ implies $1+f=k_+k_-=0$.
+
+Join the two evaluation points by $P$ avoiding the zeros and their
+needed translates. Put $P_-=P-i\alpha$ and
+$A(P)=[f,k_+]_P+[k,f_+]_P$. Factor $1+f=k_+k_-$ and
+$1+k=f_+f_-$, integrate the two minus-shift terms by parts, and
+translate them down by $i\alpha$. This gives
+\[
+ \Delta_P(\Phi(f,L)+\Phi(k,T))
+     = A(P)-A(P_-)+\Delta_P(LT_-+TL_-).
+\]
+The two vertical sides of the region between $P_-$ and $P$ have the
+continued logs on the chosen end segments. The loop rule just proved
+shows that $A(P)-A(P_-)$ is the increment of the vertical integral
+in \eqref{eq:27}. This proves the assertion.
+
+At $s\to-\infty$ along the real axis the vertical integrals vanish. Use the common log
+$\log\phi$ or $-\log\phi+i\pi$. Substitution gives $\sigma\pi^2/5$ in the quotient, where
+$\sigma=1$ for $\phi$ and $-1$ otherwise. This uses the identities in~\eqref{eq:17} and
+dilogarithm inversion
+$\operatorname{Li}_2(-z)+\operatorname{Li}_2(-1/z)=-\pi^2/6-(\operatorname{Log}z)^2/2$ for
+$|\arg z|<\pi$, obtained by differentiation.
+
+Now fix a negative real $s$ bounded away from zero. Write $a(s)$ and $d_*(s)$ for the logarithms
+of $p_1(x)$ and $p_2(x)$ divided by their respective end constants, chosen to vanish at
+$-\infty$ (the logs are taken \emph{after} division). They obey $a_++a_-=d_*$ and
+$d_{*+}+d_{*-}=a$ by continuation from $-\infty$. On the vertical segment,
+\[
+ L=n a+i\theta+n^{-1}G(x)+o(n^{-1}),\qquad
+ T=n d_*-i\theta+n^{-1}G(x)+o(n^{-1}).
+\]
+The derivatives have the same precision on this compact. The branches are legal since $3\mid n$.
+At the middle point the moduli of $f,k$ grow exponentially. If a slit is hit, perturb $s$ by
+$o(1/n^2)$ off the preimages of both slits within the half-plane. The expansions and estimates
+apply in a fixed complex neighborhood. By inversion, the last line of~\eqref{eq:27} becomes
+$\pi^2/3-(L^2+T^2)/2+o(1)$ modulo $2\pi^2$. In fact, replacing a principal log by $L$ in the
+completed square costs half the square of its jump. The remaining errors are $O((1+|L|)/|f|)$
+and the analogous term for $k$.
+
+Let $\mathcal Q(L,T)$ denote the first line of~\eqref{eq:27} minus $(L^2+T^2)/2$. Its derivative is
+\[
+ L(T_+'+T_-'-L')+T(L_+'+L_-'-T').
+\]
+Consequently all terms of the quadratic expansion on the three pairs $(a,d_*)$,
+$(i\theta,-i\theta)$, $(G(x),G(x))$ are constant in $s$. The $n^2$ and $n$ coefficients vanish
+by evaluating toward $-\infty$. The constant pair alone gives $3\theta^2$. In the mixed drive
+and $G$ term use $a,d_*=\sqrt3 e^s+O(e^{2\Re s})$ and $G=b_\pm e^{-s}+O(e^{\Re s})$ toward this
+end, taking $+$ at the right. With $p_*=e^{i\alpha}$, the vertical integrals contribute
+$2i\alpha(p_*-p_*^{-1})\sqrt3\, b_\pm$. The products outside the integrals contribute
+$[2(p_*+p_*^{-1})-2]\sqrt3\, b_\pm=0$. All errors vanish, since at the original fixed point the
+log errors were $o(1/n)$. Thus
+\[
+ \pi^2/3+3\theta^2-2\pi b_\pm\equiv\sigma\pi^2/5
+                                      \pmod {2\pi^2}.
+\]
+This proves the table. Finally $H^{\mathsf T}=R^{-1}H$ implies $(\lambda/|\lambda|)^{2n}=1$ on a
+nonzero eigenline. At $i\beta$ the normalizing factor is positive and $\Im
+G(i\beta)=(b_+-b_-)/2$. Since $\omega^{2n}=1$, this gives $b_+-b_-\in2\pi\mathbb Z$ as claimed.
+
+It follows that every bounded subsequential limit of the dimensionless log gap is of the form
+\begin{equation}\label{eq:28}
+ \lim \frac{n}{2\pi v_*}\log\frac{\lambda_n(0)}{|\lambda|}
+                 =\frac{2-j_+-j_-}{30}.
+\end{equation}
+In particular non-Perron limits lie in
+\[
+ \big(\{0,\,2/15,\,1/3,\,4/5\}+\mathbb Z_{\ge0}\big)
+                        \setminus\{0\}.
+\]
+Indeed the maximal representatives $\le1$ in the four entries are $1,-1,-4,-11$ in order of
+increasing gaps, and downward shifts by 15 must have the same parity. The zero exclusion is
+Section~\ref{sec:b5.3}. This proves $\liminf n\log(\lambda_n(0)/|\lambda_2|)\ge 2\pi\sqrt3/15$
+for a second-largest modulus. Equations~\eqref{eq:26}--\eqref{eq:28} are \emph{inclusions}. At
+this stage neither the presence of the lowest charged state nor the exclusion of all extraneous
+levels follows. Sections~\ref{sec:b9}--\ref{sec:b11} resolve both questions.
+
+\section{Nonzero thermal fluctuations on the infinite cylinder}\label{sec:b6}
+
+Let $v_n$ be the positive unit Perron vector at criticality. Normality gives the same left
+vector. Use the stationary Markov row chain with marginal $v_n(A)^2$ and transition
+$H(A,B)v_n(B)/(\lambda_n(0)v_n(A))$. This is the physical infinite cylinder by the positive
+finite-state transfer construction. Let $M_j$ be the count in row $j$, and put
+\[
+ Z_j=(M_j+M_{j+1})/2-n\rho,\qquad
+ X_n(k/n)=n^{-6/5}\sum_{j=0}^{k-1}Z_j,\qquad X_n(0)=0.
+\]
+Use signed increments at negative times and interpolate linearly. Replacing the averages by
+$M_j$ changes the path uniformly by at most $n^{-1/5}$ because only endpoints remain.
+
+\subsection{Bounds, analytic convergence and nondegeneracy}\label{sec:b6.1}
+
+Set
+\[
+ T_n(s)=e^{-n\rho h} H_n(h)/\lambda_n(0),\qquad h=s n^{-6/5}.
+\]
+Each transition contributes two half weights. Thus for real $s$,
+\begin{equation}\label{eq:29}
+ \mathbb E e^{s X_n(k/n)}=v_n^{\mathsf T}T_n(s)^k v_n
+         \le e^{(k/n) B_n(s)} .
+\end{equation}
+For complex $s$ the absolute entries of $T_n(s)^k$ are bounded entrywise by $T_n(\Re s)^k$,
+hence the operator norm is at most $e^{(k/n)B_n(\Re s)}$. The estimate uses normality only at
+real activity. Taking $s=\pm(k/n)^{-3/5}$ for $0<k/n\le1$ in~\eqref{eq:20},~\eqref{eq:29} gives
+\begin{equation}\label{eq:30}
+ \|X_n(k/n)\|_{L^p}\le C_p(k/n)^{3/5}.
+\end{equation}
+Stationarity and interpolation extend this estimate to increments up to length one with adjusted
+constants, using linearity for submesh increments in a single cell. The moment tightness
+criterion gives tightness on compact intervals in every H\"older exponent below $3/5$ for the
+interpolated averages, by taking $p$ arbitrarily large and using compact embedding from a higher
+exponent. For the original row sums we claim tightness in the uniform topology. Every limit has
+stationary increments and convergence of all finite-dimensional moments along its subsequence.
+
+There is a complex disk about zero on which $B_n$ has a uniformly bounded holomorphic extension
+for all large $n$. Indeed $T_n(0)^n$ is normal with eigenvalue 1 simple and the rest in $|w|\le
+e^{-b}$. By~\eqref{eq:20},~\eqref{eq:29} and Cauchy's estimate, $T_n(s)^n$ differs in norm from
+$T_n(0)^n$ by at most $C|s|$ for $|s|\le1/2$. On a sufficiently small fixed disk the resolvent
+on a circle of radius $(1-e^{-b})/3$ about 1 exists by the Neumann series and its spectral
+projection differs from $v_n v_n^{\mathsf T}$ by $O(|s|)$. Its rank stays one. The log of the
+enclosed eigenvalue gives the desired branch, since along the real segment Perron simplicity
+identifies the continuation. By normal families and~\eqref{eq:19}, derivatives of every order
+converge at zero and $B$ is analytic there. In particular $B'(0)=0$ by evenness, giving centered
+limit processes. An immediate check on the field identification is
+\begin{equation}\label{eq:31}
+ B_n'(0)=n^{4/5}(\mathbb E M_0/n-\rho),\qquad
+ B_n''(0)=n^{-2/5}\chi_n,\quad
+ \chi_n=\left.\frac1n\partial_h^2\log\lambda_n(h)\right|_{h=0}.
+\end{equation}
+
+We show $B''(0)>0$ without differentiating an asymptotic expansion of~\eqref{eq:19} at its
+singular integral endpoint. Convexity, evenness and non-affinity on every positive interval give
+$B(s)>0$ for $s>0$. Fix a small such $s$ so that the Perron projection above has squared overlap
+at least $1/2$ with $v_n$. On the translation-invariant subspace $H_n(h)$ is real symmetric
+because $H_n(h)^{\mathsf T}=R^{-1}H_n(h)$. Both Perron vectors belong to this subspace. At even
+$k$, therefore,
+\[
+ \mathbb E e^{s X_n(k/n)}\ge \tfrac12 e^{(k/n) B_n(s)} .
+\]
+Choose a fixed time $t$ with $\tfrac12 e^{t B(s)}>1$ and even $k$ tending to $nt$ within two
+steps. By~\eqref{eq:29} the exponentials are uniformly integrable. Every subsequential limit has
+$\mathbb E e^{s X(t)}>1$ and mean zero, so its variance is positive. On the other hand the upper
+bound~\eqref{eq:29} agrees with the exact moment generating function to first order at zero.
+Taking second derivatives of the log inequality at this contact gives $\operatorname{Var}
+X_n(k/n)\le (k/n) B_n''(0)$. This proves strict positivity and~\eqref{eq:31} gives the
+susceptibility asymptotic. In fact for all $t>0$ the limit has $\mathbb E e^{s X(t)}\le e^{t
+B(s)}$ for every real $s$. A nondegenerate Gaussian marginal is incompatible with the
+growth~\eqref{eq:20}.
+
+\subsection{Limiting covariances and spectral weights}\label{sec:b6.2}
+
+There is more information about subsequential limits. For a subsequence, pass further if needed.
+There is a nonzero positive measure $\mathfrak{n}$ supported on
+\[
+ {\cal S}=2\pi v_*\big(\{1,2,\ldots\}\ \cup\
+                              \{4/5+j:j=0,1,\ldots\}\big)
+\]
+such that, locally uniformly for $t>0$,
+\begin{equation}\label{eq:32}
+ \begin{aligned}
+ n^{-2/5}\operatorname{Cov}(Z_0,Z_{\lfloor nt\rfloor})
+        &\longrightarrow C(t)=\int e^{-t d}\,d\mathfrak{n}(d),\\
+ \operatorname{Var} X(t)&=2\int_0^t (t-u) C(u)\,du,\qquad
+         2\int_0^\infty C(u)\,du=B''(0)>0 .
+ \end{aligned}
+\end{equation}
+Consequently $\operatorname{Var} X(t)/t\to B''(0)$ at large time for every limit. In
+particular~\eqref{eq:32} requires that some neutral excitation occur at scale $1/n$, and for
+each limit the ratio $C(t+s)/C(t)$ tends to $e^{-s\min\operatorname{supp}\mathfrak{n}}$ as
+$t\to\infty$ at fixed $s$. The spectral weights and their lowest occupied point have not been
+determined.
+
+Here are the details. Diagonalize $H_n(0)/\lambda_n(0)$ on the shift-invariant subspace. For the
+eigenvalues $r_j\ne1$ let $w_j$ be the squared projection of $(M-\mathbb E M)v_n$ on the
+corresponding orthonormal vector. Then $\operatorname{Cov}(M_0,M_l)=\sum w_j r_j^{|l|}$ by the
+Markov formula. For $Z$ the weights are $w_j(1+r_j)/2$ at lag zero and $w_j(1+r_j)^2r_j^{l-1}/4$
+at lag $l\ge1$. In particular
+\begin{equation}\label{eq:33}
+ \sum_j w_j(1+r_j)\le C n^{6/5}
+\end{equation}
+by~\eqref{eq:30} with $k=1$. For $r_j\le0$ the sum of the absolute lag contributions including
+both signs is at most $w_j(1+r_j)$, so these modes contribute $O(n^{-1/5})$ to the variance on
+bounded scaled times and to the variance rate after scaling. Their scaled covariance at lag
+$\lfloor nt\rfloor$ tends to zero uniformly on $t\ge\epsilon$ by
+$\sup_{-1<r\le0}(1+r)|r|^{l-1}\le C/l$ for $l\ge2$.
+
+For $r_j>0$ put $d_j=-n\log r_j$ and
+$\mathfrak{n}_n=n^{-2/5}\sum_{r_j>0} w_j\delta_{d_j}$. By Section~\ref{sec:b5}, $d_j\ge b>0$. For
+$1\le R\le n$ take $k=\lfloor n/R\rfloor$. Each mode with $d_j\le R$ contributes at least $c_8
+n^{-12/5} k^2 w_j$ to the variance in~\eqref{eq:30}, since $r_j^k\ge e^{-1}$. Other modes give
+nonnegative variances individually, as the covariance matrices $(r^{|i-j|})$ are positive
+semidefinite for $|r|<1$ (use a stationary autoregression). Hence
+\[
+ \mathfrak{n}_n([0,R])\le C R^{4/5}.
+\]
+For $R>n$ use~\eqref{eq:33}. Take a vague limit. On bounded
+intervals~\eqref{eq:26}--\eqref{eq:28} apply, with phase 1 because the eigenvalues here are
+positive real. This gives exactly the stated support restriction. The polynomial mass bound and
+the lag formula give the covariance convergence, including exponential control at infinity. For
+$l\ge2$ the scaled positive-mode covariance is at most $C((l-1)/n)^{-4/5}$ by integration
+against this mass bound. For the first two lags use~\eqref{eq:33}. Thus Riemann sums converge
+even at the integrable singularity at zero, proving the variance formula.
+
+Finally the sum of all covariances of $Z$ divided by $n^{7/5}$ is $B_n''(0)$. Indeed at fixed
+$n$ divide the variance of a long $k$-step sum by $k$ and let $k\to\infty$. This is the second
+log derivative of the root by the finite transfer spectral decomposition near zero (the simple
+Perron prefactor has bounded log derivatives for fixed $n$ and the rest decays exponentially).
+Equivalently the unscaled sum is $\sum_j w_j(1+r_j)/(1-r_j)$. Taking the limit by the preceding
+uniform estimates proves the last identity of~\eqref{eq:32}. This argument rules out a contact
+mass carrying the entire susceptibility. Together with Section~\ref{sec:b2} this proves
+Theorem~\ref{th:fluct}.
+
+\groupentry{Local currents and integrated correlations}
+\section{An exact current and the deformed cylinder}\label{sec:b7}
+
+\subsection{Exchange of neighboring columns}\label{sec:b7.1}
+
+Write $\gamma=\pi/5$ and use the conjugate of the path matrix in Section~\ref{sec:b1}, denoted
+$e_i$, by the diagonal sign $(-1)^{\#\text{particles}}$. It acts on path site $i$ with its two
+neighbors fixed. For unequal neighbors it is zero, for two occupied neighbors it is $\phi$, and
+for two vacant neighbors it is
+\[
+ \begin{pmatrix}1&-\phi^{-1/2}\\-\phi^{-1/2}&\phi^{-1}\end{pmatrix}.
+\]
+It obeys $e_i^2=\phi e_i,\ e_i e_{i\pm1}e_i=e_i$ by multiplication on four-bit paths, and
+distant generators commute. Define
+\begin{equation}\label{eq:34}
+ \begin{aligned}
+ L_i(x)&=\sin(\gamma(1+x))I-\sin(\gamma x)e_i,\qquad
+ {\cal B}(t)=\sin(\pi(t-1)/3)/\sin(\pi t/3),\\
+ W(t)&=\frac{\phi}{\sin(\gamma t)}L(2-t),\qquad
+ \widehat W(t)=\frac{{\cal B}(t)}{1-r(t)}W(t),\\
+ r(t)&=-\frac{\sin(\gamma(t-2))\sin(\gamma(t+2))}
+                    {\phi\sin^2(\gamma t)} .
+ \end{aligned}
+\end{equation}
+The face acts from $d$ to $a$ with spectators $c,b$ in the notation of Section~\ref{sec:b1}. The
+last display has a removable normalization at 1. At $t=1$ the unnormalized weights are
+$1,\sqrt\phi,\phi^2,\phi,0$ in the order of Section~\ref{sec:b1.1}. Thus $\widehat
+W(1)=W(1)e^{-p(0)}$ and its row product is exactly the bulk-normalized physical $H$. For general
+$t$, $W$ is the zero-nome path block of Section~\ref{sec:alt} divided by $\sin(\gamma t)$, by
+the sine addition formula. With $t_i=t+\delta_i$ on face $i$ from site $i$ to $i+1$, let
+$\mathcal V(t;\boldsymbol\delta)$ be the cyclic row product of $\widehat W(t_i)$, the product
+being entrywise multiplication of the corresponding face weights for specified rows.
+
+The two local identities underlying the current are
+\begin{equation}\label{eq:35}
+ L_1(x)L_2(x+y)L_1(y)=L_2(y)L_1(x+y)L_2(x),\qquad L(0)=\sin\gamma\, I.
+\end{equation}
+For example, divide by the three identity coefficients and put $w(x)=-\sin(\gamma
+x)/\sin(\gamma(1+x))$. The one remaining scalar equation is $w(x+y)(1-w(x)w(y))=w(x)+w(y)+\phi
+w(x)w(y)$ by the Temperley--Lieb relations. It is the sine addition formula. The identity
+continues through exceptional parameters.
+
+For two adjacent columns with parameters $x=2-t_i,y=2-t_{i+1}$, the path from the lower left to
+the upper right changes by $L_1(x)L_2(y)$. We first change the lower right bit of the two-face
+strip into the upper middle bit, then the lower middle into the upper left.
+Equation~\eqref{eq:35} interchanges the two columns with $L_2(x-y)$ on the output and $L_1(x-y)$
+on the input. Consequently, with $S_i(d)=L_{i+1}(d)/\sin\gamma$ and $\sigma_i$ the transposition
+of the two offsets,
+\[
+ S_i(\delta_{i+1}-\delta_i)\mathcal V(t;\boldsymbol\delta)
+        =\mathcal V(t;\sigma_i\boldsymbol\delta)S_i(\delta_{i+1}-\delta_i).
+\]
+The scalar face normalizations cancel in the exchange. Write $D_i=\partial_{\delta_i}\mathcal
+V|_0$, $V=\mathcal V(t;0)$. Differentiation gives the local continuity equation
+\begin{equation}\label{eq:36}
+ D_i-D_{i+1}=J_i V-V J_i,\qquad
+          J_i=\gamma\cot\gamma\,I-\frac{\gamma}{\sin\gamma}e_{i+1}.
+\end{equation}
+In any row product, summing over consecutive time placements telescopes the right side to two
+boundary insertions. This conservation law involves actual path matrices and has no loop
+probability assumption.
+
+\subsection{Scalar response for unequal rapidities}\label{sec:b7.2}
+
+Let $\Lambda_n(t;\boldsymbol\delta)$ denote the joint eigenvalue of $\mathcal V$ continuing the
+physical Perron line, initially as a germ at $\boldsymbol\delta=0$. Only an estimate for the
+analytic germ is needed. The deformed matrices may lose simplicity away from the germ. For small
+complex offsets there is a continuation of its log satisfying the following limit at
+$x=-i\kappa(t-u)$
+\begin{equation}\label{eq:37}
+ n\log\Lambda_n(t;\boldsymbol\delta)=
+    \frac{\pi}{15}\left(\frac{e^x}{M_+}+\frac{e^{-x}}{M_-}\right)+o(1),
+ \qquad M_\pm=\frac1n\sum_i e^{\pm i\kappa\delta_i}.
+\end{equation}
+Here the offsets may take any fixed finite number of values in a
+sufficiently small common disk, with arbitrary multiplicities. Convergence is locally uniform in
+those values and in $|\Im x|<\alpha$. Thus all derivatives at zero in the fixed number of
+variables converge. At equal offsets this agrees with~\eqref{eq:18} by shifting $x$.
+
+To justify~\eqref{eq:37}, form $\mathcal Y$ from the factors $W(t_i)/(r(t_i)-1)$.
+In~\eqref{eq:34} the two single weights are
+\[
+ -\sqrt\phi\,\frac{\sin(\gamma(t_i-2))}{\sin(\gamma t_i)},\qquad
+  \phi\,\frac{\sin(\gamma(t_i+2))}{\sin(\gamma t_i)}.
+\]
+Their ratios to the weights of Section~\ref{sec:alt} are reciprocal constants, squared on double
+occupations, and cancel at each vertex. The proof of the five-step equation in
+\cite[Section~4.1, (14)]{PW} works at arbitrary offsets. Indeed its gap calculation uses only
+the same-column identities for $e,d,r$. In a gap between occupied outer sites the middle
+activities are $w_l=(1-r_l)/(r_l r_{l-1})$ with $r_l=r(t_l)$. The prefix ratios starting at a
+single site are still $1/r_l$ by $1+w_l r_{l-1}=1/r_l$. Starting and ending at doubles, the
+prefix recurrence $P_l=P_{l-1}+w_lP_{l-2}$ gives $(1-r_i)\prod_{l=i+1}^{j-2}(1-1/r_l)$ for the
+gap from $i$ to $j$. The endpoint factors therefore telescope exactly as for real offsets. The
+restriction to $0,5/2$ in the adjoint identity is unnecessary for this calculation.
+Lemma~\ref{lem:face} gives commutation for varying $t$. The rank-one projection at $t=1$ on the
+normalized row thus continues the common line as a germ.
+
+Define
+\[
+ P_A(x)=\prod_i p_1(x-i\kappa\delta_i),\qquad
+ P_B(x)=\prod_i p_2(x-i\kappa\delta_i),\qquad d_j=1/P_j\quad(j=A,B).
+\]
+Here $d_j$ is local to this argument. Divide the eigenvalues of $\mathcal Y(t)$ and $\mathcal
+Y(t+5/2)$ by $P_A,P_B$ respectively, obtaining $F_A,F_B$. The scalar ratios in~\eqref{eq:34}
+give $F_A=\Lambda_n$. The poles cancel on the smaller strip for all small offsets by the
+individual sine factors in~\eqref{eq:34}. Fusion gives
+\begin{equation}\label{eq:38}
+ F_A^+F_A^-=F_B+d_B,\qquad F_B^+F_B^-=F_A+d_A.
+\end{equation}
+At zero offsets these are $F,F^\#$ from Section~\ref{sec:b4} on the Perron line. On the real
+axis, uniformly for $|\delta_i|\le\epsilon$,
+\begin{equation}\label{eq:39}
+ |d_j|\le e^{-c_9 n e^{-|x|}},\quad
+        |d_j-d_0|\le C(\epsilon+1/n).
+\end{equation}
+Indeed the logarithmic derivatives of the single factors on a small neighborhood of the real
+line are $O(e^{-|x|})$, by the explicit quotients. Their real log moduli at zero offsets are
+bounded below by a positive multiple of $e^{-|x|}$. Integrate along the straight offset segment
+in the inverse products using the first bound, and apply~\eqref{eq:11} at zero. Here
+$d_0=|p_1|^{-n}$.
+
+For fixed large $n$, the normalized eigenfunctions on the germ vary continuously uniformly on
+$|\Im x|\le\alpha$ including the two real ends. This follows from the normalized face formulas,
+with removable points filled, and the fixed-width simple projection. In particular their logs
+initially continue those of Section~\ref{sec:b4}. On the center line they obey
+\begin{equation}\label{eq:40}
+ g_A=K*\operatorname{Log}(e^{g_B}+d_B),\qquad
+ g_B=K*\operatorname{Log}(e^{g_A}+d_A) .
+\end{equation}
+This is~\eqref{eq:14} for the two components, by continuity with no integer jump.
+By~\eqref{eq:39} the same contraction as in Section~\ref{sec:b4} on a ball of radius $1/10$
+about $(U,U)$ gives a holomorphic continuation of these germs on a \emph{fixed} offset polydisk.
+For $\ell_j=\operatorname{Log}(1+d_j e^{-g_j})$, their continuation in $x$ is
+\[
+ g_A=R_0*((\ell_A+\ell_B)/2)-R_1*((\ell_A-\ell_B)/2),
+\]
+and the sign on the second term reverses for $g_B$. This follows by adding and
+subtracting~\eqref{eq:40}. As in~\eqref{eq:16}, $n g_A$ is locally bounded uniformly in this
+polydisk and the stated open strip. The equation is symmetric in the columns.
+
+First take the offsets purely imaginary, so the two $M_\pm$ are positive. For a subsequence with
+convergent multiplicity fractions, at $b_n+w$ the two inverse drives both tend to $\exp(-M_+
+e^{-w})$ with the limiting $M_+$. At $-b_n-w$ replace $M_+$ by $M_-$. This is the single-factor
+expansion in Section~\ref{sec:b3} with real shifts. By contraction the translated limit is
+$V(w-\log M_\pm)$ for both logs. The same kernel integral as in~\eqref{eq:18} acquires the
+factor $1/M_\pm$ by substitution. This proves~\eqref{eq:37} there. For a fixed number of offset
+values, normal families and the identity theorem in each variable give~\eqref{eq:37} on a
+smaller complex polydisk. Subsequence compactness of the multiplicity fractions gives uniformity
+over their choices. This proof uses no assumption about isolation of the eigenline a fixed
+distance away from the initial offsets.
+
+\section{Integrated local correlations in the hard-hexagon measure}\label{sec:b8}
+
+A logarithmic derivative of an allowed face alone would miss configurations. At $t=1$ the
+forbidden diagonal pair has weight zero but generally has a nonzero derivative. We describe the
+resulting real-valued, bounded, finite-range statistic $\mathcal O_f$ on \emph{legal
+configurations}. Take the infinite physical cylinder or a large doubly periodic lattice. Let
+$A_f$ be the four sites of a face $f$, and $\mathcal I_f$ all faces incident to any of these
+four sites. Keep fixed the bits outside $A_f$. Sum over all $2^4$ assignments on $A_f$ to form
+the quotient
+\begin{equation}\label{eq:41}
+ {\cal O}_f=
+ \frac{\displaystyle\sum_{\text{bits on }A_f}
+       \widehat W_f'(1)\prod_{g\in\mathcal I_f\setminus\{f\}}\widehat W_g(1)}
+      {\displaystyle\sum_{\text{bits on }A_f}
+                        \prod_{g\in\mathcal I_f}\widehat W_g(1)}.
+\end{equation}
+The prime is the derivative in~\eqref{eq:34}. Side violations have identically zero weight. A
+diagonal violation on $f$ must be retained in the numerator. The denominator is positive by the
+vacant filling and bounded away from zero on the finite set of exterior patterns that occur.
+Hence this is a fixed local test, independent of $n$ for large $n$.
+
+For $k$ distinct columns $i_1,\ldots,i_k$ at pairwise cyclic distances at least five, write
+$\langle\cdots\rangle^{\rm conn}_n$ for joint cumulants in the stationary cylinder at
+criticality. Then
+\begin{equation}\label{eq:42}
+ \begin{aligned}
+ &\lim_{n\to\infty} n^{k+1}
+ \sum_{m_2,\ldots,m_k\in\mathbb Z}
+ \left\langle {\cal O}_{i_1,0}\,
+              {\cal O}_{i_2,m_2}\cdots {\cal O}_{i_k,m_k}
+                              \right\rangle_n^{\rm conn}\\
+ &\hspace{12mm}=\frac{\pi k!}{15}
+   \left[e^{i\beta}(-i\kappa)^k+e^{-i\beta}(i\kappa)^k\right] .
+ \end{aligned}
+\end{equation}
+This includes $k=1$ with no sum. In particular
+\[
+ n^2\langle{\cal O}\rangle_n\to\pi\kappa/15,\qquad
+  n^3\sum_{m\in\mathbb Z}\operatorname{Cov}_n({\cal O}_{i,0},{\cal O}_{j,m})
+                    \to-2\pi\sqrt3\,\kappa^2/15.
+\]
+
+To prove~\eqref{eq:42}, give one common offset $\delta_i$ to every face of column $i$. A
+derivative once in each of $k$ distinct columns inserts a sum over their row positions. For
+separated columns the corresponding neighborhoods in~\eqref{eq:41} do not share integrated sites
+or interaction factors. Summing first over their four-site sets identifies every inserted moment
+with the product moment of~\eqref{eq:41}, including the extra diagonal term. Taking the log
+gives the cumulants. For fixed $n$, use a length-$M$ stationary cylinder segment with endpoint
+Perron vectors and divide the log derivative by $M$. One can leave a fixed number of unperturbed
+rows at the ends to contain the test neighborhoods. The result tends to the derivative of
+$\log\Lambda_n(1;\boldsymbol\delta)$, by the analytic simple eigenvalue at zero with strictly
+smaller remaining moduli. On the probability side this tends to the sum in~\eqref{eq:42} before
+multiplication by $n^{k+1}$. Indeed a finite primitive chain has exponential factorization
+across a gap by its spectral decomposition. Split a fixed list of tests at its largest time gap
+and replace the two groups by independent copies. The cumulant then vanishes and the error is
+exponentially small in that gap with constants allowed to depend on $n,k$. This gives absolute
+summability and the claimed limit by time translation. For $k=1$ use the ordinary mean.
+
+By symmetry of~\eqref{eq:40} all mixed derivatives for distinct columns have the same value at
+zero, even if~\eqref{eq:41} is used only for separated columns. Split the $n$ columns into $k$
+disjoint groups of sizes $n_j$ with limiting fractions $\tau_j>0$ and give each group one
+offset. A derivative once per group is $\prod n_j$ times that common derivative.
+In~\eqref{eq:37} differentiation of $1/M_\pm$ gives $(-1)^k k!(\pm i\kappa)^k\prod\tau_j$ in the
+limit. Divide by the fractions and evaluate at $i\beta$ to obtain~\eqref{eq:42}.
+
+Equations~\eqref{eq:36} and~\eqref{eq:42} give the exact lattice conservation and a continuum
+response of its integrated insertions. They determine a family of variations of the cylinder
+free energy. They do not assert a pointwise stress-tensor OPE, a stress-field normalization from
+the plane, or BPZ equations for spin fields.
+
+\groupentry{Trace multiplicities, modular invariance and twists}
+\section{Retaining the parity in the contour invariant}\label{sec:b9}
+
+We now sharpen~\eqref{eq:26}. This step matters for the partition function. For example, a
+charged dimension $1/3$ would have passed~\eqref{eq:26}.
+
+\begin{proposition}\label{prop:parity}
+For the homogeneous critical row of circumference divisible by three, the following table holds
+for both ends.
+\begin{equation}\label{eq:43}
+ \begin{array}{c|cc}
+ j_\pm \pmod {30} &\theta=0 &|\theta|=2\pi/3\\ \hline
+ d_\infty=\phi &1&11\\
+ d_\infty=-1/\phi &19&29 .
+\end{array}
+\end{equation}
+Thus, with $b_\pm=-2\pi(h_\pm-1/30)$, the two $h_\pm$ lie in the \emph{same} one of the four sets
+\begin{equation}\label{eq:44}
+ h+\mathbb Z_{\ge0},\qquad h=0,\quad 2/5,\quad 1/15,\quad 2/3.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+
+Use the symbols and orientations of~\eqref{eq:27}, now modulo $4\pi^2$. We spell out the
+correction because the assertion that the symbols are path independent modulo this larger number
+would be false.
+
+The corrected path integral of Section~\ref{sec:b5.4} is still additive under joining, products
+and integration by parts in this quotient, since products of log jumps are multiples of
+$4\pi^2$. For $(h,k)$ with either value $-1$ at zeros of the other, a closed contour now
+contributes $2\pi^2$ times the winding of $hk$ around zero, modulo $4\pi^2$. Indeed the two
+signs of a small loop give the same residue in this quotient. For $(h,1+h)$ the difference from
+the increment of the slit-plane primitive in Section~\ref{sec:b5.4} is $2\pi^2$ times
+\[
+ \frac{\int_P d\log(1+h)-\Delta_P\operatorname{Log}(1+h)}{2\pi i}.
+\]
+A loop around $h=0$ has zero correction, and a loop around $h=-1$ has correction $2\pi^2$.
+Decomposition into loops in the punctured value plane proves the formula, since a comparison
+path staying in the slit plane gives zero difference. It holds with arbitrary prescribed
+endpoint logs of $h$.
+
+Let $P$ run from one evaluation point to another, $P_\pm=P\pm i\alpha$, and $B=fk$. Denote by
+$I_-,I,I_+$ the integrals of $d\log B$ on these three paths in order $P_-,P,P_+$. Put
+\[
+ M=\operatorname{Log}(1+f)+\operatorname{Log}(1+k),\qquad U_\pm=L_\pm+T_\pm .
+\]
+All paths avoid the relevant zeros, by small deformations. In the proof of~\eqref{eq:27} the two
+primitive corrections together have parity
+\[
+ \frac{I_-+I_+-\Delta M}{2\pi i}\pmod 2
+\]
+by $(1+f)(1+k)=B_- B_+$. The two vertical rectangles for $(f,k_+),(k,f_+)$ together have parity
+\[
+ \frac{I_- - I_+ +\Delta(U_+-U_-)}{2\pi i}\pmod 2 .
+\]
+Indeed their combined winding is that of $B B_+$ along $P_-$, the terminal upward segment, the
+reverse of $P$ and the reversed initial segment. The two integrals $I$ cancel. These are all the
+errors, since the other steps are addition and integration by parts. Subtracting the first
+numerator from the second and using $I_+\equiv\Delta U_+\bmod 2\pi i$ gives the net parity
+\begin{equation}\label{eq:45}
+ \Delta\left(\frac{M-U_+-U_-}{2\pi i}\right)
+                                                   \pmod 2 .
+\end{equation}
+The quantity in parentheses is an integer by fusion.
+
+Choose both evaluation points real in the $s$ coordinate. At the small end take the common
+branches near $\log\phi$ or $-\log\phi+i\pi$ as before. The integer in~\eqref{eq:45} tends to 0
+or $-2$, hence is even sufficiently far out. At the fixed evaluation in Section~\ref{sec:b5.4}
+choose the conjugate logs $T(s)=\overline{L(s)}$, using conjugate reflection for the vertical
+segments. Then $M$ and $U_++U_-$ are both real, so the integer is zero. We can choose the fixed
+real point off the two slits for the whole sequence. Indeed a nonzero physical eigenvalue gives
+an order-$n$ pole at $t=1$ while the shifted eigenfunction is regular there. Hence $f$ cannot be
+identically real on an interval of real $s$, since that would give $f=k$ by reflection. The
+exceptional real sets are discrete for each width and have countable union. At this point the
+two completed-square jumps in Section~\ref{sec:b5.4} involve opposite integers and their
+half-squares sum to a multiple of $4\pi^2$. The asymptotic evaluation on the fixed segment is
+therefore unchanged modulo $4\pi^2$.
+
+At the small end the negative root instead gives
+\[
+ 2(-l+i\pi)^2-2\operatorname{Li}_2(1/\phi)
+           -2(-l+i\pi)(-2l)=-\pi^2/5-2\pi^2,\qquad l=\log\phi .
+\]
+The extra $-2\pi^2$ was invisible in~\eqref{eq:26}. For the positive root the answer is
+$\pi^2/5$. Thus the left side $\pi^2/3+3\theta^2-2\pi b_\pm$ has those respective residues
+modulo $4\pi^2$. This proves~\eqref{eq:43} and~\eqref{eq:44}.
+\end{proof}
+
+\section{Trace bounds from rotation}\label{sec:b10}
+
+At a fixed aspect ratio, a count of order $\exp(cn)$ could compensate
+an exponential suppression in the trace. We first bound the trace at
+unit aspect ratio on the alternating family. A rotation then controls
+all positive aspect ratios on the homogeneous family. In particular
+we control the number of low levels. The counting step must include eigenlines with
+zero matrix element against a selected test.
+
+\subsection{Two traces}\label{sec:b10.1}
+
+Use $F_{H,n}$ for the homogeneous normalized matrix at the spectral coordinate $x$ of
+Section~\ref{sec:b3} and $F_{A,n}$ for the alternating matrix at even width. Here $A$ labels a
+family, independent of the component labels in~\eqref{eq:38}. For the alternating matrix take
+offsets $0,5/2,0,5/2,\ldots$ as in Section~\ref{sec:alt} and divide $\mathcal Y$ by
+$(p_1p_2)^{n/2}$. On real $x$ its scalar divisor is positive. Both families are normal in a
+common basis \emph{within each family}, and their scalar eigenfunctions obey~\eqref{eq:10} with
+their respective divisors, except for the evaluations specific to the physical row. For the
+alternating family this follows from Lemma~\ref{lem:face} and the strip bounds of
+Section~\ref{sec:alt}. The alternating inverse drive is positive on real $x$ and equals the
+$d_0$ in~\eqref{eq:11}. In both families~\eqref{eq:12} and Poisson comparison give
+\begin{equation}\label{eq:46}
+ \log\|F_{\cdot,n}(x)\|\le U_n(x)\le C_x/n
+                                    \qquad (x\ \text{real}) .
+\end{equation}
+Here and below constants are uniform for $x$ in a real compact.
+
+For real $x$ and even $n,m$ write
+\[
+ Z_A(n,m;x)=\operatorname{tr}|F_{A,n}(x)|^m .
+\]
+Rotation gives the identities
+\begin{equation}\label{eq:47}
+ \begin{aligned}
+ Z_A(n,m;x)&=Z_A(m,n;x),\\
+ \operatorname{tr}|F_{H,n}(x)|^m&=\operatorname{tr} F_{A,m}(x)^n
+                        \qquad(3\mid n,\ 2\mid m).
+ \end{aligned}
+\end{equation}
+In the second line $n$ need not be even. Indeed $\mathcal Y(t)^*=\mathcal Y(t+5/2)$ on this
+line, also with alternating offsets. The first tensor contraction is a checkerboard of the two
+spectral values on an even by even torus. Interchanging the two coordinate indices preserves it.
+In the second, alternating whole rows become alternating whole columns as in~\cite[(16)]{PW}.
+The local table is invariant under interchanging the two off-diagonal corners $b,c$. In either
+case the removed scalar in the contraction is $(p_1p_2)^{nm/2}$. These arguments use the sums
+over all torus spins.
+
+\subsection{A recursion at the center}\label{sec:b10.2}
+
+The alternating estimates needed here are
+\begin{equation}\label{eq:48}
+ s_1(n)\le e^{C/n},\qquad s_j(n)\le e^{-b_0/n}\quad(j\ge2),
+\end{equation}
+for the ordered singular values at $x=0$, some $b_0>0$, and all sufficiently large even $n$.
+The first bound follows from~\eqref{eq:46}. If the second failed, there would be even
+widths $n_k\to\infty$ with $n_k\log s_2(n_k)>-1/k$. At each such width choose orthogonal
+joint eigenlines of moduli $s_1(n)$ and $s_2(n)$. By~\eqref{eq:46}, after passing to a
+common subsequence both scaled logarithms have finite nonnegative limits.
+
+Apply Sections~\ref{sec:b5.1}--\ref{sec:b5.4} through~\eqref{eq:26} to each line
+with the following changes for the alternating row. Base the Green comparisons at zero instead of $i\beta$. The disks
+are still separated from the base. Both Green sources have the same lower bound on those disks.
+All compact limiting recurrences and real-axis majorants are unchanged. Both end matrices are
+again identical by the same limiting row product at the two ends. More explicitly,
+$e(t_i),d(t_i)$ tend to constants independent of the offset, with product
+$\sqrt{z_c}\,r(\infty)$, and both diagonal factors tend to $-1/\phi$. In Section~\ref{sec:b5.4}
+replace $a,d_*$ by their common average. Its leading term at the small end is still $\sqrt3
+e^s$. The count modulo 15 uses no rotation character. If a real evaluation lies on a slit, the
+perturbation described after~\eqref{eq:27} is available even for a real-valued line, since the
+nonvanishing center value entails a pole of the unremoved function for large width. Indeed the
+full pole divisor at the center has order $n/2$ at each of $i\beta,-i\beta$ and the compact
+lower bound on the removed function persists there. Thus on each line $j_+=j_-=1$ and $\omega=1$.
+Indeed, the next representative in that class is $-14$, and each other class has both
+representatives at most $-1$. The argument of Section~\ref{sec:b5.3} now forces both
+center eigenvalues to equal the same positive contraction solution $e^{U_n(0)}$ for all
+large widths in the subsequence. In particular this value has maximal modulus.
+By Section~\ref{sec:alt}, conjugation by $(-1)^{|A|}$ gives a nonnegative center matrix
+with strictly positive square. Perron simplicity contradicts the two orthogonal lines.
+This proves~\eqref{eq:48} without assuming that the upper bound in~\eqref{eq:46} is attained.
+
+Set $R(n)=\sum_{j\ge2}s_j(n)^n$. For $n>m$ both even and large,~\eqref{eq:48} and~\eqref{eq:47} imply
+\[
+ R(n)\le e^{-b_0(n-m)/n} Z_A(n,m;0)
+       \le e^{-b_0(n-m)/n}
+           \big(e^{Cn/m}+e^{-b_0(n-m)/m} R(m)\big).
+\]
+Choosing $m$ even nearest $n/2$ gives a bounded additive term and a coefficient uniformly below
+one. Induction gives $\sup R(n)<\infty$. For any fixed $a>0$, this and~\eqref{eq:46} give
+\begin{equation}\label{eq:49}
+ \sup_n\operatorname{tr}|F_{A,n}(0)|^{a n}<\infty .
+\end{equation}
+For $a\ge1$ use the bound at power $n$ and the norm on the remaining power. For $a<1$ first
+round $an$ down to an even integer, then rotate and use the case of an aspect ratio above one.
+Bounded small widths are harmless. The second identity in~\eqref{eq:47} and the same rounding
+give~\eqref{eq:49} also for $H$.
+
+\subsection{From the center to the physical point}\label{sec:b10.3}
+
+The bound~\eqref{eq:49} holds also at each fixed real $x$ and, for the homogeneous family, at
+$i\beta$. Here are details to control small as well as large eigenvalues. Use $z_0$ for such an
+evaluation. For an individual line with $\log |F(z_0)|\ge-u$ and $0\le u\le u_0$ small, the
+proof of~\eqref{eq:22} based at $z_0$ gives
+\[
+ Q(z_0)\le C(u+1/n),\qquad
+        W(z)\le C_z\sqrt{Q(z_0)/n}+C_z/n .
+\]
+The Green lower bound remains a constant times $e^{-|x|}$ on the disks. Choose $u_0$ small.
+Comparison with the Green function of a zero excludes zeros on a compact neighborhood of the
+segment from $z_0$ to 0, and Harnack there gives $Q(0)\le C(u+1/n)$. In particular $\log
+|F(0)|\ge-C(u+1/n)$. By~\eqref{eq:46} or~\eqref{eq:16} and physical Perron domination, $\log
+|F(z_0)|\le C/n$. Consequently on these lines
+\[
+ |F(z_0)|^{a n}\le C_a |F(0)|^{a n/C'} .
+\]
+For the remaining lines at real $x$, choose even $m\asymp\sqrt n$ in~\eqref{eq:47} and use
+dimension $2^m$ and~\eqref{eq:46} on the rotated side. The sum of the $m$-th powers is at most
+$\exp(O(\sqrt n))$.
+
+For the physical evaluation we give an estimate valid at every homogeneous width. For all real
+$x$, rotation gives $\sum |F(x)|^m\le 2^m\exp(n U_m(x))$ for $m$ even. By the $R_0$ form
+of~\eqref{eq:12},
+$U_m(x)\le C e^{|x|}/m$. In the strip $0<\Im x<\pi/2$, harmonic measure at $i\beta$ gives mass
+$2/3$ to the center and its conditional density $\nu$ there is $O(e^{-2|x|})$. The other
+boundary has $|F|\le\phi$. Hence
+\[
+ \sum |F(i\beta)|^{3m/2}\le
+ \phi^{m/2}\exp\!\left(\int \log\sum |F(x)|^m\,d\nu(x)\right)
+                    \le\exp(Cm+Cn/m).
+\]
+For the first inequality use the log sub-mean bound on each line and Jensen after dividing each
+power on the real axis by the common sum of powers (one may instead divide by the indicated
+upper bound). Use $m$ of order $\sqrt n$. In both cases the remaining power gives an
+exponentially small bound on the lines below $e^{-u_0}$. This proves~\eqref{eq:49} at the
+asserted points.
+
+In particular for fixed positive aspect ratio the contribution from lines with
+$-n\log|F(z_0)|>D$ is $O_a(e^{-aD/2})$ at power $a n$, by using half the power first. The
+comparison just proved permits truncation by $-n\log|F(0)|$ instead, with changed constants.
+Lines with $-n\log|F(0)|\le D$ are bounded in number for fixed $D$ and have the compact
+expansion of Section~\ref{sec:b5.2} throughout the strip, now based at zero. The analogous
+comparison for a line starting at zero follows by the same zero exclusion and Harnack. Thus all
+the finite-level expansions below have uniform summable tails.
+
+\section{Multiplicities and the untwisted torus limit}\label{sec:b11}
+
+\subsection{Stabilization of multiplicities}\label{sec:b11.1}
+
+A spectral gap determines only the first term in a long-cylinder expansion.
+For a torus we need the multiplicity of each pair of coefficients, including
+pairs with unequal components. We recover these integers using real spectral
+parameters on rotated rectangles.
+
+At bounded scaled energy the expansion in Section~\ref{sec:b5.2} is
+\begin{equation}\label{eq:50}
+ F(x)=\omega\exp\big((b_+ e^x+b_- e^{-x}+o(1))/n\big),
+\end{equation}
+locally uniformly along convergent subsequences, with $\omega^3=1$. Compactness of the
+coefficients under an energy cutoff follows from~\eqref{eq:22} and the log estimates that follow
+it. For the homogeneous family the pairs are in the discrete set~\eqref{eq:43}, and are
+symmetric under interchange. Indeed conjugating a simultaneous eigenvector conjugates its
+eigenvalue at the conjugate $t$, sending $x$ to $-\bar x$. Count the dimensions of joint
+orthogonal eigenspaces to include multiplicities.
+
+Here is a stabilization argument that avoids supposing that one can label individual
+eigenvectors continuously in the circumference. From any sequence of homogeneous widths take a
+subsequence with a limiting multiset of pairs, by~\eqref{eq:49} and~\eqref{eq:50}. More
+explicitly, order by decreasing modulus at 0, let each ordered scaled log either converge or
+tend to $-\infty$ by diagonal selection, and on bounded levels extract the expansions. The
+number of retained levels above any fixed threshold is bounded. Take a simultaneous subsequence
+for widths $n+3$. For any real $x$ and $r>0$ choose the same even $m$ near $rn$ for both widths.
+By~\eqref{eq:47},
+\[
+ \operatorname{tr}|F_{H,n}(x)|^m-\operatorname{tr}|F_{H,n+3}(x)|^m
+            =\operatorname{tr}\big(F_{A,m}(x)^n(I-F_{A,m}(x)^3)\big)
+            \longrightarrow0 .
+\]
+Indeed~\eqref{eq:49} and Section~\ref{sec:b10.3} allow restriction to finitely many bounded
+levels with arbitrarily small tail, and on these $F_{A,m}(x)^3\to1$ by~\eqref{eq:50}. On the
+left we get equality of the two limiting sums
+\begin{equation}\label{eq:51}
+ \sum_{b_+,b_-} \exp\{r(b_+ e^x+b_-e^{-x})\} .
+\end{equation}
+The arguments $r e^x,r e^{-x}$ run independently through the positive quadrant, so the
+coefficients agree. For instance factor out the maximal exponential in each variable and use
+uniqueness of the two absolutely convergent power series on the common lattice of exponents.
+
+For each fixed pair, count at width $n$ using a small open box around it in the two real
+coordinates $n\log|F(0)|, n\log|F(1)|$ \emph{in the $x$ variable}. The limiting coordinates
+$b_++b_-, e b_++e^{-1}b_-$ are an invertible linear transform of the discrete grid, so the box
+can have closure disjoint from all other permitted points and boundary disjoint from the grid. A
+count differing between $n$ and $n+3$ infinitely often would contradict the preceding
+subsequence comparison. The integer counts are therefore eventually constant for each pair.
+Write $m_{a b}$ for the common limiting multiplicity in terms of $h_+=a,h_-=b$
+from~\eqref{eq:44}. We have $m_{00}=1$ by~\eqref{eq:18} and Section~\ref{sec:b5.3}.
+
+Define on two upper half-planes the holomorphic series
+\begin{equation}\label{eq:52}
+ {\cal Z}(\tau,\upsilon)=
+      \sum_{a,b}m_{a b}\,
+        \exp(2\pi i[(a-1/30)\tau+(b-1/30)\upsilon]).
+\end{equation}
+It converges normally by~\eqref{eq:49} or~\eqref{eq:51}, since the exponents are bounded below
+separately. It is symmetric in its arguments and invariant under
+$(\tau,\upsilon)\mapsto(\tau+1,\upsilon-1)$. For real $x$ and $m/n\to r$, $m$ even and $3\mid
+n$,~\eqref{eq:47} and~\eqref{eq:50} also give
+\begin{equation}\label{eq:53}
+ {\cal Z}(i r e^x,i r e^{-x})
+        =\lim \operatorname{tr} F_{A,m}(x)^n
+        =\lim Z_A(m,n;x)
+\end{equation}
+when $n$ is also even. For the last equality the leading phases disappear on taking the $n$-th
+power and $b_\pm$ are real. The tails are bounded by~\eqref{eq:49}. Choose $n,m$ both divisible
+by six and exchange them. The first identity in~\eqref{eq:47} gives~\eqref{eq:53} with $r$
+replaced by $1/r$. By symmetry and the identity theorem in each variable,
+\begin{equation}\label{eq:54}
+ {\cal Z}(-1/\tau,-1/\upsilon)={\cal Z}(\tau,\upsilon).
+\end{equation}
+This argument gives independent imaginary arguments before analytic continuation. Knowing only
+the diagonal $x=0$ would not suffice.
+
+\subsection{A four-dimensional modular calculation}\label{sec:b11.2}
+
+Let $S,T$ denote the generators of $\operatorname{PSL}_2(\mathbb Z)$ acting by $z\mapsto-1/z$,
+$z\mapsto z+1$. Define the four numbers
+\[
+ \zeta_j=e^{2\pi i j/30},\qquad j=-1,11,1,19.
+\]
+Their product is 1. Consider the complex group algebra with the additional relation
+$\prod_j(T-\zeta_j)=0$. Its dimension is at most 24. To see this, write $C$ for the span of
+$T^{-1},1,T,T^2$, containing all powers of $T$. The relations $S^2=1,(ST)^3=1$ give
+\[
+ S T^{\pm1} S=T^{\mp1}S T^{\mp1},\qquad
+       S T^2 S=T^{-1} S T^{-2} S T^{-1}.
+\]
+Words with at most one $S$ span at most $4+16$ dimensions. After expanding internal powers and
+shortening, the only unreduced internal power between successive $S$'s is $T^2$. A triple $S T^2
+S T^2 S$ shortens by applying the second identity to its first pair, leaving an $S T S$ at the
+right. Induct on the number of $S$'s. Finally modulo the span with at most one $S$, $B=S T^2 S$
+satisfies $B\equiv-T^{-1} B T^{-1}$ since $T^{-2}\in -T^2+\operatorname{span}(T^{-1},1,T)$ by
+the quartic. The span being factored out is a $C$-bimodule. Thus $C B C$ adds at most four
+dimensions, since one can move all left powers to the right.
+
+There is no representation of dimension one or three, since the determinant of $T$ is a
+sixth root by the group relations, whereas the sum of one or three indices from the list,
+repetitions allowed, cannot be zero modulo 5. In dimension two, in an irreducible representation
+$S$ is nonscalar with determinant $-1$, and $\det(ST)$ is a cube root. Thus the exponent of
+$\det T$ in thirtieths must be odd, impossible for a sum of two odd indices. A reducible
+representation of dimension two was already excluded.
+
+We now construct the four-dimensional representation that will account
+for the full algebra. Put $q_z=e^{2\pi i z}$ and define
+\[
+ \Theta_j(z)=\sum_{k\equiv j\ (60)} q_z^{k^2/120},\qquad
+ \eta_D(z)=q_z^{1/24}\prod_{l\ge1}(1-q_z^l),\qquad
+ \chi_{r,s}(z)=\frac{\Theta_{6r-5s}(z)-\Theta_{6r+5s}(z)}{\eta_D(z)} .
+\]
+Thus the character formula is explicit and may be taken as the definition of the functions in
+the limit. In order $0,2/5,1/15,2/3$ let
+\[
+ {\bf C}(z)=\left(\chi_{1,1}+\chi_{1,5},\
+                  \chi_{2,1}+\chi_{2,5},\
+                  \sqrt2\,\chi_{2,3},\ \sqrt2\,\chi_{1,3}\right)^{\mathsf T}.
+\]
+The leading exponents are $-1,11,1,19$ in thirtieths and subsequent powers differ by integers.
+The functions are independent. Translation acts diagonally by the four $\zeta_j$. Inversion acts
+by the real symmetric orthogonal matrix
+\begin{equation}\label{eq:55}
+ S_0=\frac{1}{\sqrt{3(1+\phi^2)}}
+ \begin{pmatrix}
+ 1&\phi&\sqrt2\phi&\sqrt2\\
+ \phi&-1&-\sqrt2&\sqrt2\phi\\
+ \sqrt2\phi&-\sqrt2&1&-\phi\\
+ \sqrt2&\sqrt2\phi&-\phi&-1\\
+ \end{pmatrix}.
+\end{equation}
+Indeed Poisson summation gives the Fourier matrix $e^{2\pi i jk/60}/\sqrt{60}$ on the $\Theta_j$
+after division by $\sqrt{-iz}$, and the classical Dedekind eta transformation
+$\eta_D(-1/z)=\sqrt{-iz}\eta_D(z)$ cancels that scalar. To check the finite multiplication, pair
+$k,-k$, and use the four numerators with indices $(1,11,19,29),(7,17,13,23),(3,27),(9,21)$ and
+alternating signs. For $1\le k\le29$ their coefficients are $2/\sqrt{60}$ times the same signed
+combinations of $\cos(2\pi j k/60)$, with the last two rows multiplied by $\sqrt2$. The
+coefficients at 0 and 30 vanish. This yields~\eqref{eq:55}. The standard eta transformation can
+alternatively be obtained by multiplying the three Jacobi theta-constant transformations from
+Poisson summation and using $\theta_2\theta_3\theta_4=2\eta_D^3$ from the triple product, fixing
+the cube root at $z=i$.
+
+These four functions exhibit a quotient isomorphic to $M_4(\mathbb C)$, since translation gives
+all four coordinate projections by interpolation and every entry of $S_0$ is nonzero. Here are
+details that exclude additional indecomposable modules. By the finite-dimensional complex
+algebra structure theorem (Artin--Wedderburn applied modulo the nilpotent Jacobson radical), the
+semisimple quotient is a sum of full matrix algebras. Every simple module has dimension at least
+four by the determinant argument. The dimension bound 24 therefore permits only this one matrix
+block. If the radical $J$ were nonzero then $J/J^2\ne0$ by nilpotence. It is a unital bimodule
+over $M_4$, hence a module over $M_4\otimes M_4^{\rm op}=M_{16}$ and has dimension at least 16,
+exceeding the remaining eight dimensions. This proves that the entire algebra is $M_4$.
+
+Fix $\upsilon$. The span of first-variable modular transforms of $\mathcal Z(\cdot,\upsilon)$ is
+a module for this algebra. Indeed precomposition by the inverse yields a left action,
+and~\eqref{eq:54} and the translation identity transport any first-variable transform to a
+change of the second argument. Thus every transform has only the four allowed translation
+residues in the first variable by~\eqref{eq:52}. The inverse translation gives the same
+polynomial since the set of roots is invariant under inversion. The cyclic module is finite
+dimensional by the preceding algebra bound. It splits into copies of the displayed
+four-dimensional module. In each copy one can choose a column of functions transforming under
+precomposition by $S,T$ exactly as $\mathbf C$, since the modules for the inverse action are
+isomorphic.
+
+Each function in the span has at most the single polar power $q_z^{-1/30}$ at infinity,
+by~\eqref{eq:52}, and that power can occur only in the first coordinate of such a column.
+Subtract a scalar multiple of $\mathbf C$ to remove it. The difference transforms unitarily and
+tends to zero at the cusp. Its squared norm is subharmonic and invariant, so if nonzero it
+attains a positive global maximum on the upper half-plane by the standard fundamental domain.
+The maximum principle gives a contradiction to cusp decay. Thus the first-variable span lies in
+the span of the four displayed functions. By symmetry this holds in both variables. Evaluating
+at four independent points to recover coefficients gives $\mathcal Z=\mathbf C(\tau)^{\mathsf T}
+M\mathbf C(\upsilon)$ for a constant matrix $M$. The translation relation forces $M$ diagonal,
+and~\eqref{eq:54} forces it to commute with $S_0$, hence to be scalar. The vacuum multiplicity
+$m_{00}=1$ gives
+\begin{equation}\label{eq:56}
+ {\cal Z}(\tau,\upsilon)={\bf C}(\tau)^{\mathsf T}
+                                                    {\bf C}(\upsilon).
+\end{equation}
+
+\subsection{The physical periods and observable consequences}\label{sec:b11.3}
+
+For periods $(n,0),(a,m)$ with $3\mid n,m,a$, let $\tau_n=(a+m e^{i\pi/3})/n\to\tau$ in the
+upper half-plane. Let $Z_{n,m,a}$ be the torus partition sum at $z_c$ (each occupied vertex
+contributes $z_c$). Then
+\begin{equation}\label{eq:57}
+ \lim_{n\to\infty}\frac{Z_{n,m,a}}{\exp(nm p(0))}
+          =|\chi_{1,1}+\chi_{1,5}|^2+|\chi_{2,1}+\chi_{2,5}|^2
+                         +2|\chi_{2,3}|^2+2|\chi_{1,3}|^2
+\end{equation}
+with all functions evaluated at $\tau$. In fact the trace is $\operatorname{tr}(H^m R^a)$, since
+the final row is the initial one shifted forward by $a$. On a nonzero eigenline the $R$
+eigenvalue is the square of the phase of $H$. By~\eqref{eq:50} at $i\beta$ its normalized
+contribution tends to
+\[
+ \exp\!\left(\Im\tau\,(b_++b_-)+i\Re\tau\,(b_+-b_-)\right).
+\]
+Here the cubic phase disappears, $\sin\beta=1/2$, and $\cos\beta=v_*$. The summable tail in
+Section~\ref{sec:b10.3} permits the limit. Symmetry in $+$ and $-$ gives $\mathcal
+Z(\tau,-\bar\tau)$, proving~\eqref{eq:57} by~\eqref{eq:56}. The argument is uniform on compact
+sets of shapes, by applying it to arbitrary convergent subsequences of shapes.
+
+To read off the first gaps, the four components of $\mathbf C$ have leading terms
+\[
+ q_\tau^{-1/30}(1+O(q_\tau^2)),\quad
+ q_\tau^{11/30}(1+O(q_\tau)),\quad
+ \sqrt2\,q_\tau^{1/30}(1+O(q_\tau)),\quad
+ \sqrt2\,q_\tau^{19/30}(1+O(q_\tau)).
+\]
+In the first component the linear term of the reciprocal product cancels against the
+second theta term of $\chi_{1,1}$. Subtracting the vacuum exponent in both variables
+gives the lowest nonzero dimension $2/15$ with multiplicity two. Both
+phases are nontrivial by~\eqref{eq:43} and conjugate by reality, one of each. The next is $4/5$
+with multiplicity one. Both have $b_+=b_-$, hence their rotation characters are the squares of
+their limiting phases for large $n$. Indeed the phase error is $o(1/n)$ and the characters are
+$n$-th roots. This proves the limiting charged and first neutral spectral gaps in the physical
+metric. For any bounded-energy line of zero momentum~\eqref{eq:50} forces phase 1 and $b_+=b_-$
+by the same phase quantization. For the correlation measure in~\eqref{eq:32} the neutral support
+consequently refines to equal-weight pairs actually present in the first two squares
+of~\eqref{eq:57}. Whether the energy statistic has nonvanishing limiting weight at the first
+such excitation is an additional question. A pair of transfer eigenvalues at dimension $2/15$
+likewise does not establish the spin two-point function.
+
+This proves Theorem~\ref{th:torus}. Its inputs are the lattice trace identities, the critical
+spectral strip and the modular calculation.
+
+\subsection{The alternating midpoint and the physical gap}\label{sec:b11.4}
+
+We record the singular-value limits in both normalizations. For the alternating
+midpoint $F_{A,n}(0)$ take $v=1$, and for $H_n(0)/K_c^n$ take $v=v_*$. If $s_1\ge s_2\ge\cdots$
+are their singular values, then through multiples of six
+\[
+ \begin{aligned}
+ n\log s_1&\longrightarrow 2\pi v/15, &
+ n\log s_2,\ n\log s_3&\longrightarrow -2\pi v/15,\\
+ \frac{n}{2\pi v}\log\frac{s_1}{s_2}&\longrightarrow\frac2{15}.
+ \end{aligned}
+\]
+The two subleading lines have limiting phases $e^{\pm2\pi i/3}$. We already proved this for the
+physical transfer. For the alternating transfer let $k/n\to u>0$ with $6\mid k$.
+By~\eqref{eq:53} at $x=0$ and~\eqref{eq:54},
+\[
+ \lim_n\sum_j s_j(n)^k
+ ={\cal Z}(i/u,i/u)={\cal Z}(iu,iu).
+\]
+For clarity, in~\eqref{eq:53} the alternating width is the second width, here $n$, and the
+homogeneous width is $k$. By~\eqref{eq:46} and~\eqref{eq:49}, the multiset of $n\log s_j(n)$ is
+bounded above and locally finite uniformly in $n$, with an exponentially summable lower tail at
+each positive argument. Extract any limiting multiset by ordering and diagonal selection. Its
+Laplace sums are the preceding limits for every $u>0$. They identify it uniquely, for instance
+by weighting by $e^x$ and using polynomial approximation in $e^x$ on a compact interval.
+By~\eqref{eq:56} the largest element is $2\pi/15$ once and the next is $-2\pi/15$ twice. For the
+latter~\eqref{eq:26} in its alternating form from Section~\ref{sec:b10.2} forces $j_+=j_-=-1$.
+Indeed both have the same residue and sum $-2$, and neither exceeds one. The phase is
+nontrivial, and reality at the midpoint pairs it with its conjugate. This proves the alternating
+assertion without making a separate choice of a branch of excited roots.
+
+\section{Ward identities integrated along torus rows}\label{sec:b12}
+
+The preceding shape dependence has a test by actual insertion correlations. In the physical
+torus of~\eqref{eq:57} let
+\[
+ {\cal J}_j=\sum_{i=0}^{n-1}{\cal O}_{i,j},\qquad
+          \mathscr{D}=i\kappa e^{i\pi/3}\partial_\tau
+                         -i\kappa e^{2\pi i/3}\partial_\upsilon .
+\]
+Use the local statistic~\eqref{eq:41} with the periodic geometry. Fix $k$ row indices
+$j_1,\ldots,j_k$ with pairwise cyclic distances at least five. The indices may depend on the
+torus. Then
+\begin{equation}\label{eq:58}
+ \lim n^k\langle{\cal J}_{j_1}\cdots{\cal J}_{j_k}\rangle^{\rm conn}
+        = \left.\mathscr{D}^k\log{\cal Z}(\tau,\upsilon)
+                                   \right|_{\upsilon=-\bar\tau}.
+\end{equation}
+The two arguments are differentiated independently and the coefficients of $\mathscr{D}$ are
+constant. This is a variation of the modulus by parallel lines of insertions. No pointwise
+factorization of a row sum is being assumed.
+
+To see this, change the spectral arguments $t$ of whole rows to $1+\delta_j$ in the product of
+$\mathcal V$'s of Section~\ref{sec:b7}, keeping at least half of the rows unchanged. They
+commute, and the deformed trace includes the same $R^a$. On a fixed small complex disk of
+$\delta$, each eigenvalue at $x=i\beta-i\kappa\delta$ is bounded by $e^{C/n}$ in modulus. Indeed
+if its modulus is at least one, apply the proof of~\eqref{eq:22} with this $x$ as base point and
+$u=0$ as in Section~\ref{sec:b10.3}. A small disk keeps the base separated from both comparison
+disks in Section~\ref{sec:b5.1}, and the estimates give $Q,W=O(1/n)$ at the base. Otherwise the
+assertion is automatic. The undeformed fraction of rows and Section~\ref{sec:b10.3} now bound
+the trace tails uniformly, including complex deformations.
+
+Take fixed disjoint groups of rows with sizes $m_l$ and $m_l/n\to r_l>0$, leaving the stated
+undeformed fraction. Give each group one common offset $s_l$. By~\eqref{eq:50} the deformed
+trace converges locally uniformly for small $s_l$ to
+\begin{equation}\label{eq:59}
+ {\cal Z}\left(
+     \tau+\sum_l r_l e^{i\pi/3}(e^{i\kappa s_l}-1),\
+    -\bar\tau+\sum_l r_l e^{2\pi i/3}(e^{-i\kappa s_l}-1)\right).
+\end{equation}
+Indeed the two exponential coefficients in~\eqref{eq:50} acquire opposite offsets, and
+conversion to the arguments of~\eqref{eq:52} is exactly that of Section~\ref{sec:b11.3}. At zero
+this limit is positive since the four characters cannot vanish simultaneously, for example by
+modular transport to the standard fundamental domain, where the first numerator has nonzero
+leading term. Explicitly $|q_z|\le e^{-\pi\sqrt3}$ there and, relative to its first term, the
+sum of moduli of other terms in that numerator is bounded by
+$2\sum_{k\ge11}|q_z|^{(k^2-1)/120}<1$. We may therefore differentiate the log near zero.
+
+For each of $k$ groups take one derivative. Permutation symmetry among all row parameters makes
+the mixed log derivative equal to $\prod_l m_l$ times the mixed log derivative for any
+particular $k$ distinct rows. For the separated rows the latter is exactly the connected
+correlation in~\eqref{eq:58}, by the finite conditional summation in~\eqref{eq:41}. The chain
+rule on~\eqref{eq:59}, once per group, gives $\prod_l r_l$ times the right side
+of~\eqref{eq:58}, proving the identity. This supplies a family of integrated stress responses
+with the full partition function~\eqref{eq:56} on the right.
+
+\section{A chiral spin-\texorpdfstring{$2/3$}{2/3} observable from a color twist}\label{sec:b13}
+
+Here we change the circumference. On a cylinder with $n\equiv1$ or $2\bmod 3$, parallel
+transport around a period changes the label of the three-coloring. The following is a
+\emph{spectral}, nonlocal observable. It uses a projection on a whole cut. In particular it
+differs from a local endpoint of the one-strand observable of Section~\ref{sec:b1}.
+
+\subsection{The twisted state count}\label{sec:b13.1}
+
+For the homogeneous critical transfer the normalization $P=p_1^n$ and~\eqref{eq:10} work at
+every width, with the physical evaluation understood as the normalized physical root. The
+assumption $3\mid n$ was important for~\eqref{eq:9}--\eqref{eq:13} and for identifying the
+background phases at the ends in~\eqref{eq:26}. It is unnecessary for~\eqref{eq:22}, the compact
+expansion~\eqref{eq:50} and its cubic phase, since the inverse drive is still exponentially
+small on compacts. In this extension all that is needed is the bound $\log|F(0)|\ge-C/n$ on the
+selected lines, independent of~\eqref{eq:21}. The estimate $\log|F(i\beta)|\le C/n$ for
+\emph{all} lines at these widths follows from~\eqref{eq:22} with base $i\beta$ whenever the
+modulus is at least one, as in Section~\ref{sec:b12}. The trace identities with alternating
+columns in~\eqref{eq:47} have the same proof for arbitrary homogeneous widths.
+Thus~\eqref{eq:49} holds at real $x$ as well as $i\beta$ for these widths.
+
+In addition to~\eqref{eq:47}, rotation with \emph{all} faces at the same argument gives
+\begin{equation}\label{eq:60}
+ \operatorname{tr} F_{H,n}(x)^m
+                       =\operatorname{tr} F_{H,m}(x)^n .
+\end{equation}
+The scalar factor removed on each side is $p_1(x)^{nm}$. Take $m$ divisible by three, $n$ of
+fixed nonzero residue, $m/n\to r>0$ and $x$ real. Every limiting sum on the left is real because
+the phase in~\eqref{eq:50} disappears in the $m$-th power. On the right the two charged phases
+must have \emph{equal multiplicity at each ordered pair} in the divisible-width spectrum. To see
+this take an arbitrary subsequence of $m$ on which all the phase counts at fixed levels
+converge. For each $r>0$ choose $n$ of residue one near $m/r$. Reality of the limiting sum on
+the right forces the exponential series of the differences of the charged counts to vanish for
+all $r,x$. Uniqueness of coefficients as in~\eqref{eq:51} proves the assertion. Thus on either
+nonzero residue of $n$ the right side weights both charged families by $\cos(2\pi/3)=-1/2$, and
+both neutral families by one.
+
+Put $D=\operatorname{diag}(1,1,-1/2,-1/2)$ in the order of~\eqref{eq:55}, and $z=i r e^x$, $w=i
+r e^{-x}$. By~\eqref{eq:56}, with the charges selected using~\eqref{eq:43}, the limiting right
+side of~\eqref{eq:60} is
+\begin{equation}\label{eq:61}
+ {\bf C}(-1/w)^{\mathsf T} D {\bf C}(-1/z)
+             ={\bf C}(z)^{\mathsf T} S_0 D S_0 {\bf C}(w),\qquad
+ S_0 D S_0=
+ \begin{pmatrix}
+ 0&0&0&1/\sqrt2\\
+ 0&0&1/\sqrt2&0\\
+ 0&1/\sqrt2&1/2&0\\
+ 1/\sqrt2&0&0&1/2
+ \end{pmatrix}.
+\end{equation}
+To identify the left side, fix any sequence of $n$ with a limiting multiset from~\eqref{eq:50}.
+For each $r$ take $m$ divisible by three near $rn$. The identity gives its two-variable Laplace
+transform on the entire positive quadrant. All real $b_\pm$ are bounded above by $\pi/15$
+by~\eqref{eq:12},~\eqref{eq:18} and~\eqref{eq:50}. Uniqueness of the transform therefore
+identifies the full discrete multiset from~\eqref{eq:61}, without assuming a grid for the
+twisted side. In detail, subtract the two measures on the $b_\pm$ variables and multiply by
+$e^{b_++b_-}$ to get a finite signed measure by~\eqref{eq:49} and absolute convergence of the
+character series. Push it forward by $(e^{b_+},e^{b_-})$ to a bounded closed rectangle. All
+polynomial moments vanish, so polynomial approximation gives zero. This works for every
+subsequence. It follows that the two pairs $(h_+,h_-)=(0,2/3),(2/3,0)$ each have multiplicity
+\emph{one} on the twisted cylinder. This identifies the branch that cannot occur in the scalar
+rule~\eqref{eq:5}.
+
+\subsection{Projection, conservation and the holomorphic ratio}\label{sec:b13.2}
+
+Take $n=3l+\epsilon$, $\epsilon=\pm1$, and $N=3l$. Put $\omega=e^{-2\pi i\epsilon/3}$. For large
+$n$ let $\Pi_n$ be the rank-one spectral projection onto the largest modulus of $H_n(0)$ in the
+rotation sector
+\begin{equation}\label{eq:62}
+ R=\omega^2 e^{4\pi i/(3n)} .
+\end{equation}
+The specified character is an $n$-th root of unity. To select this projection from the finite
+transfer, start with the cyclic Fourier projection onto~\eqref{eq:62}, multiply by increasing
+powers of $H H^{\mathsf T}$, and divide by the trace on that sector before taking the power
+limit.
+
+Here is the check of existence and simplicity. For the pair $(0,2/3)$ we have $b_+-b_-=4\pi/3$.
+Since $R$ is the square of the phase and $R^n=1$,~\eqref{eq:50} forces $\omega^{2n}e^{4\pi
+i/3}=1$, selecting precisely the cubic phase just specified. The rotation error is $o(1/n)$ and
+hence the character is exactly~\eqref{eq:62} for large $n$. Conversely a bounded level in this
+sector must have that phase and that same difference of coefficients, by multiplying the small
+argument relative to $\omega^2$ by $n$. All weights in~\eqref{eq:61} are nonnegative. Thus
+$h_++h_-\ge2/3$ in this sector with equality only at the indicated pair. Discreteness,
+multiplicity one and the compact level count prove the assertion. A larger or equally large
+competing modulus would necessarily be a bounded level by Section~\ref{sec:b10.3}.
+
+Write $\Pi_N^0$ for the untwisted Perron projection and $V_j(t)=\mathcal V_j(t;0)$ at
+criticality. For integers $a$ and $m\ge0$ form the marked transfer ratio
+\begin{equation}\label{eq:63}
+ {\cal P}_n(a;t_1,\ldots,t_m)=\omega^{-m-2a}
+    \frac{\operatorname{tr}\left(\Pi_n R_n^a\prod_{j=1}^m V_n(t_j)\right)}
+         {\operatorname{tr}\left(\Pi_N^0\prod_{j=1}^m V_N(t_j)\right)} .
+\end{equation}
+The denominator is nonzero for the physical arguments and on fixed compact subsets of the
+smaller strip at large widths by~\eqref{eq:15}. The projection commutes with the entire family
+by simplicity in its sector and~\eqref{eq:35}. Moving the marked cut past any row or
+interchanging any two rapidity rows leaves~\eqref{eq:63} unchanged exactly. More locally, the
+two-column exchange of Section~\ref{sec:b7.1} can be applied with the marking transported by
+conjugation with $S_i$ on that cut. The conjugation is valid whenever $S_i$ is invertible, in
+particular in a neighborhood of zero difference, with the full cut insertion conjugated if it
+includes a shift. Differentiation there gives the same telescoping current~\eqref{eq:36} with
+the boundary projector, by cyclicity and commutation. These are Yang--Baxter conservation
+statements. No discrete Cauchy--Riemann equation for a local charged height is being asserted.
+
+There is an exact multiplier $\mathcal P_n(a+n;\cdot)=e^{4\pi i/3}\mathcal P_n(a;\cdot)$
+from~\eqref{eq:62}. In the scaling limit with $m=O(n)$, $|a|=O(n)$ and $t_j=1$,
+\begin{equation}\label{eq:64}
+ {\cal P}_n(a;1,\ldots,1)
+        =\exp\!\left(2\pi i\,\frac23\,\frac{a+m e^{i\pi/3}}n\right)+o(1).
+\end{equation}
+Indeed~\eqref{eq:50} gives the same $b_+$ as the vacuum, and $b_-$ differs from the vacuum by
+$-4\pi/3$. Replacing $1/N$ by $1/n$ in the leading vacuum exponent costs
+$O(m/n^2)$ since $|N-n|=1$. The remainders in~\eqref{eq:50} contribute $o(m/n)$
+to the exponent. Hence $O(m/n^2)+o(m/n)=o(1)$ for $m=O(n)$.
+Since $-e^{-i\beta}=i e^{i\pi/3}$ this proves~\eqref{eq:64}. Uniformly for
+arguments in a fixed compact subset of the smaller strip the same computation replaces $m
+e^{i\pi/3}$ by $\sum_j e^{i\pi/3+i\kappa(t_j-1)}$. Thus after removing the microscopic color
+oscillation the propagation is a holomorphic exponential on the covering cylinder with
+fractional momentum $2/3$. The opposite projection gives its conjugate at physical arguments.
+This realizes a chiral spectral observable, including the normalization and the marked boundary
+condition. It does not estimate an overlap of a bounded local spin with that projected state.
+This completes the proof of Theorem~\ref{th:twist}.
+
+\groupentry{Correlation lengths and response in the plane}
+\section{Strip limits at fixed nonzero nome}\label{sec:a1}
+
+We now keep $z\ne z_c$ fixed as the widths tend to infinity. Constants
+in this limit may depend on $z$. Retain the angles, $\kappa$, $c$ and
+$u$ of Section~\ref{sec:b3}. Write $L_{\rm per}=L$ and recall
+\[
+ D=\begin{cases}L_{\rm per}/2 & q<0,\\ L_{\rm per}&q>0,\end{cases}
+ \qquad T=\kappa D,\qquad \mass=e^{-T/2},\qquad |q|=e^{-2\pi D/5}.
+\]
+We write $t=u+i\zeta/\kappa$, so that $t=1$ gives $\zeta=i\beta$
+and $t=2$ gives $-i\pi/2$. The strip is $|\Im\zeta|<\pi/2$.
+Use $v^*(\zeta)=\overline{v(\bar\zeta)}$ for scalar reflection.
+The widths $n,k$ in this part are multiples of six unless stated otherwise.
+
+The two families are the homogeneous transfer $Y(\zeta)=y(t)$ at width $n$ and the transfer with
+alternating offsets $0,5/2$ at width $k$. Here $\zeta$ is the variable called $x$ in
+Section~\ref{sec:b3}. The alternating matrix is normal on either interval by
+Lemma~\ref{lem:face}. For $q>0$ the period is $iD$ in place of $5/2+iD$.
+
+For both families the scalar equation, by shifting its center by $5/2$ and using the adjoint, reads
+\begin{equation}\label{eq:p5}
+ Y(\zeta+i\alpha)Y(\zeta-i\alpha)=1+Y^*(\zeta).
+\end{equation}
+The shift by $T$ gives $Y$ for $q>0$ and $Y^*$ for $q<0$. In the latter case the function has
+period $2T$. At the middle point the alternating transfer, normalized as below, is a real
+entrywise nonnegative matrix $M_k$ after the sign conjugation of Section~\ref{sec:alt}. This
+holds on both sides near zero nome by positivity of the allowed weights there. Its square is
+strictly positive by passage through the empty column.
+
+For $b=\pm\beta$ define
+\[
+ B_b(\zeta)=\frac{e^\zeta+e^{-ib}}{e^\zeta-e^{ib}},\quad
+ G_b(x,\theta)=\log|B_b(x+i\theta)|
+  =\tfrac12\log\frac{\cosh x+\cos(\theta+b)}{\cosh x-\cos(\theta-b)} .
+\]
+Thus $G_b$ is positive inside, vanishes on the edges and has a logarithmic pole at $(0,b)$.
+Direct cancellation gives
+\begin{equation}\label{eq:p6}
+ B_b(\zeta+i\alpha)B_b(\zeta-i\alpha)=B_{-b}(\zeta),\qquad
+ B_\beta B_{-\beta}=\frac{\cosh\zeta+c}{\cosh\zeta-c}.
+\end{equation}
+The limits at the right and left ends are $1,-e^{-2ib}$, the latter a primitive cube root. Set
+\[
+ \mathcal P_n=\prod_{j\in\mathbb Z} B_{b_j}(\zeta-jT)^n,
+ \quad b_j=\begin{cases}\beta&q>0,\\ (-1)^j\beta&q<0,\end{cases}
+ \qquad
+ \mathcal P_k^{\rm alt}=\prod_{j\in\mathbb Z}
+     (B_\beta B_{-\beta})(\zeta-jT)^{k/2}.
+\]
+In the notation of Section~\ref{sec:b3}, $p_1=e^{2\pi i/3}B_\beta$ and
+$p_2=e^{-2\pi i/3}B_{-\beta}$. Thus $\mathcal P_n$ is precisely~\eqref{eq:9}, since $3\mid n$.
+The tails converge normally off the divisors by the end limits and geometric decay. Each product
+has the same translation rule as $Y$, and satisfies~\eqref{eq:p5} without the 1. Use
+$f=Y/\mathcal P$ with the appropriate product. These pole removals have the Green moduli of
+\cite[Section~3.2]{PW}. In particular
+\begin{equation}\label{eq:p7}
+ \begin{aligned}
+ |f(i\beta)|&=|\lambda(H_n)|/K^n\quad\text{(homogeneous)},&
+ \mathcal P_k^{\rm alt}(x)&=e^{k h(x)},\\
+ h(x)&=\sum_{j\in\mathbb Z}\atanh\frac{c}{\cosh(x-jT)},&
+ H&=\min_x h(x)>0 .
+ \end{aligned}
+\end{equation}
+At $x=0$ the alternating normalized eigenvalues are precisely those of $M_k$. The symbol $H$
+without a subscript denotes the scalar minimum. The real function
+$h(x)$ in this section and the next is a Green sum, distinct from the
+log activity $t_0$. All $f$ are bounded by $\phi$ in the closed
+strip by the strip bounds of Section~\ref{sec:alt} and pole removal. The normalized fusion
+equation is
+\begin{equation}\label{eq:p8}
+ f(\zeta+i\alpha) f(\zeta-i\alpha)=f^*(\zeta)+1/\mathcal P^*(\zeta).
+\end{equation}
+
+\paragraph{Compactness at fixed nome.}\label{sec:a1.1}
+
+Consider a sequence with $|f|$ bounded below by a positive constant somewhere on a fixed compact
+interior set. In the homogeneous case the area integral of $\log(\phi/|f|)$ on every fixed
+interior compact is uniformly bounded, by the disk mean argument of~\cite[Section~3.3]{PW}. On
+the strips centered at real parts 0 and $5/2$ in the $t$-plane, $y$ is exponentially small on
+every closed substrip of half-width strictly less than $1/2$. Indeed at 0 use the imposed zero
+and Schwarz's lemma. At the second center take either side $\Re w=2+\epsilon,3-\epsilon$,
+$0<\epsilon<1/2$. On the first such side use
+\[
+ |y(w)y(w-4)|=|1+y(w-2)|\le 1+\phi,\qquad
+ |y(w-4)|=|y(4-\bar w)|.
+\]
+Average the logarithm on a small fixed disk, where the second factor has log modulus equal to
+$n$ times a Green sum bounded below by a strictly positive constant, plus $\log|f|$. This gives
+exponential smallness by the submean inequality. Reflect and use the maximum principle between
+the sides. For the alternating family, both centers already have imposed zeros of order at least
+$k/2$, so the conclusion holds for every line.
+
+Consequently $|f|=1+O(e^{-c_z n})$ on both edges (replace $n$ by $k$ for alternating lines). By
+fusion centered near 0 or $5/2$, no zeros occur in the collars $\beta+\epsilon\le
+|\Im\zeta|\le\pi/2$ for any fixed $\epsilon>0$ and sufficiently large width. Indeed the
+reflected factors are regular there, and the right side is close to one. The edge log moduli
+have exponentially small derivatives of every fixed order by Cauchy estimates on the small
+center functions. Local convergence extends up to the edges with first derivatives. To see this,
+on any smaller zero-free collar subtract from $\log|f|$ the real part of the holomorphic half
+logarithm of $1+y$ translated from the corresponding center. The difference is zero on the edge.
+On a fixed interior line in the collar it is bounded on both sides by the area estimate and
+harmonicity. Apply the maximum principle, odd reflection and interior estimates. This also
+bounds the holomorphic logarithmic derivative, hence gives convergence up to the edge after
+passing to a subsequence.
+
+The nonzero subsequential limit $f_\infty$ is inner on the strip with periodic modulus, and
+satisfies~\eqref{eq:p8} without the last term for $|\Im\zeta|<\beta$. Indeed the Green sum is
+strictly positive on compact interior sets. A zero strictly inside $|\Im\zeta|<\beta$ is
+impossible since both shifts in~\eqref{eq:p8} would be in the zero-free collars. Thus
+\emph{every zero is on one of the two lines} $\Im\zeta=\pm\beta$. There are finitely many per
+period. Subtracting the Green sums for those zeros from $-\log|f_\infty|$ leaves a periodic
+harmonic function vanishing on the edges, hence zero. In particular, with multiplicities and
+with the list extended periodically,
+\begin{equation}\label{eq:p9}
+ -\log|f_\infty(x+i\theta)|=\sum_{(s,b)} G_b(x-s,\theta).
+\end{equation}
+When $q<0$, zeros repeat after $T$ with the opposite sign of $b$. When $q>0$, the numbers of
+plus and minus zeros in a period differ by a multiple of three. For the latter fact form the
+product of $B_b(\zeta-s)^{-1}$, normalizing each factor from a far right zero by its reciprocal
+left limit, so the product converges. Its modulus is~\eqref{eq:p9} after exponentiation, hence
+it differs from the limiting function by a constant phase. Shifting by $T$ telescopes, giving
+the product of the left limits of $B_b$ over one period, which must equal 1. This is the
+asserted congruence.
+
+With no zeros the limit is a unit constant $r$ with $r^3=1$, and $r=1$ for $q<0$ by the twist.
+In this case the finite line is eventually zero-free throughout the strip, so its log modulus is
+exponentially small by the two boundary estimates. The harmonic gradient bound together
+with~\eqref{eq:p8} makes the line exponentially close to one of those constants on closed
+interior substrips. For a homogeneous nonleading line this is impossible by
+\cite[Theorem~1]{PW}. The collar and gradient estimates just used also apply to a sequence of
+alternating lines whose midpoint moduli stay bounded away from zero, using their imposed zeros
+on both center lines. For a nonleading homogeneous limit each orbit of zeros under
+translation by $T$ contributes at least $H$ to the midpoint loss in~\eqref{eq:p9}, since
+$G_b(x,0)$ is independent of the sign of $b$. There is at least one orbit for $q<0$.
+For $q>0$ a single orbit would violate the congruence, so there are at least two. This
+gives the lower bound $dH$. A sequence tending to zero at the midpoint cannot evade the
+bound. Conversely, on the homogeneous leading space all the leading midpoint moduli are
+$1+O(e^{-c_z n})$ by~\cite[Section~3.3]{PW}.
+
+\section{Excitations detected by a rotated trace}\label{sec:a2}
+
+A minimum over possible zeros gives only one direction of the estimate. We now prove
+\begin{equation}\label{eq:p10}
+ \lim_{n\to\infty,\ 6\mid n} \min_{j\ \mathrm{nonleading}} -\log|f_{j,n}(0)|=dH.
+\end{equation}
+The limit refers to the homogeneous family. Rotation at the real midpoint as in
+\cite[Section~4.2]{PW} gives the exact identity
+\begin{equation}\label{eq:p11}
+ Z(n,k):=\sum_j|f_{j,n}(0)|^k=\operatorname{tr} M_k^n.
+\end{equation}
+All summands on the left are nonnegative. On the right some eigenvalues may be nonreal. This
+matters in the ordered phase.
+
+\subsection{Counting the large alternating eigenvalues}\label{sec:a2.1}
+
+For fixed $z$, a nonconstant limit~\eqref{eq:p9} on the alternating side loses at least $H$ at
+zero. By compactness, the lines with $|f(0)|>e^{-H/2}$ are therefore uniformly exponentially
+close to the constant solutions on $|\Im\zeta|\le\alpha$, as above. The others contribute at
+most $2^k e^{-Hn/2}$ in absolute value to~\eqref{eq:p11}. Take $n$ a multiple of six near $k^2$.
+On the homogeneous side~\cite[(16)]{PW} with an even power $k_0=C_z\log n+O(1)$ bounds the sum
+at that power by a polynomial in $n$. The remaining $k-k_0$ powers make the nonleading sum tend
+to zero, by Section~\ref{sec:a1}. Thus $Z(n,k)\to r_0$, with $r_0=1$ below and $r_0=3$ above. On
+the alternating side every large line contributes $1+o(1)$ uniformly, with positive real part at
+least $1/2$. Their count is bounded and then equals $r_0$. The Perron line belongs to them and
+is near 1.
+
+\subsection{The first exponentially small corrections}\label{sec:a2.2}
+
+Write a large alternating line as $f=r\exp v$, $r^3=1$, with $v$ uniformly small and periodic on
+$|\Im\zeta|\le\alpha$. Equation~\eqref{eq:p8} on the real axis gives, without any logarithmic
+ambiguity,
+\begin{equation}\label{eq:p12}
+ v(x+i\alpha)+v(x-i\alpha)-\overline{v(x)}
+    =\log(1+r e^{-k h(x)}e^{-\overline{v(x)}}).
+\end{equation}
+The shift sum acts by the Fourier multiplier $2\cosh(\alpha\xi)$, by contour shift. The real and
+imaginary inverses on the left are convolution on periodic functions with the integrable kernels
+\[
+ K_-(x)=\frac{\sqrt3}{\pi}\frac{\sinh 2x}{\sinh 3x},\qquad
+ K_+(x)=\frac{\sqrt3}{\pi}\frac{\sinh x}{\sinh 3x}.
+\]
+Their transforms are $(2\cosh(\alpha\xi)\mp1)^{-1}$, respectively. For instance integrate
+$e^{-i\xi x}\sinh(jx)/\sinh(3x)$, $j=1,2$, on a rectangle of height $i\pi$. The poles at
+$i\pi/3,2i\pi/3$ give
+$(\pi/3)\sin(j\pi/3)/(\cosh(\pi\xi/3)+\cos(j\pi/3))$.
+In particular the kernels are positive with integrals 1 and $1/3$. For fixed $r$ there is at
+most one small solution, since the right hand side is $O(e^{-kH})$-Lipschitz in the real-axis
+sup norm and the inverse is bounded. The Perron eigenvalue is simple, so above the transition
+the other two lines must be the two conjugate phases, one of each by reality.
+
+Applying the inverse once gives $\|v\|_\infty=O(e^{-kH})$ on the real axis. Applying it after
+linearization gives
+\begin{equation}\label{eq:p13}
+ v_r(0)=(\Re r)A_k+i(\Im r)B_k+O(e^{-2kH}),\quad
+ A_k=\int_{\mathbb R} K_-(x)e^{-kh(x)}\,dx,\quad
+ B_k=\int_{\mathbb R} K_+(x)e^{-kh(x)}\,dx .
+\end{equation}
+Here $0<B_k\le A_k/2$ since $K_+/K_-=1/(2\cosh x)$, and
+\begin{equation}\label{eq:p14}
+ C_z^{-1} k^{-1}e^{-kH}\le A_k\le e^{-kH}.
+\end{equation}
+For the lower bound keep a real interval of radius $1/k$ about a minimizer, using smoothness and
+the strictly positive kernel.
+
+\subsection{Extracting the gap}\label{sec:a2.3}
+
+Now take $k$ the nearest multiple of six to $n^{1/3}$. Write $Z_*(n,k)$ for~\eqref{eq:p11} with
+the homogeneous leading space removed. Its contribution before removal is $r_0+O_z(k e^{-c_z
+n})$. Since $nA_k\to0$,~\eqref{eq:p13} gives below the transition
+\[
+ Z_*(n,k)=(1+o(1))\,nA_k .
+\]
+Above the transition the linear terms cancel. The quadratic term gives
+\begin{equation}\label{eq:p15}
+ Z_*(n,k)=\tfrac34 n^2(A_k^2-B_k^2)+o(n^2 A_k^2).
+\end{equation}
+Indeed the three linearized logarithms are $A_k,-A_k/2\pm i\sqrt3 B_k/2$. The additive errors
+are bounded by a constant times
+\[
+ n e^{-2kH}+(n A_k)^3+2^k e^{-Hn/2}+k e^{-c_z n},
+\]
+where $n e^{-2kH}/(n A_k)^2=O_z(k^2/n)\to0$. Thus cancellation cannot remove the positive
+second-order term. In either case $k^{-1}\log Z_*\to-dH$. If $R_n$ is the largest nonleading
+midpoint modulus, then
+\[
+ R_n^k\le Z_*(n,k)\le R_n^{k-k_0} Z(n,k_0),
+\]
+with the polynomial bound at $k_0$ used above. This proves~\eqref{eq:p10}, with no assumption of
+completeness of a Bethe parametrization.
+
+\section{Physical transfer and the local row generator}\label{sec:a3}
+
+Let $P_n=H_n/\lambda_{\rm P}(H_n)$ be the physical contraction. Write $\mathcal H_n$ for the
+generator of~\cite[(31)]{PW}, given explicitly in Section~\ref{sec:a4.1} below, let $E_n$ be its
+largest eigenvalue on legal rows, and define the nonnegative excitation operator
+\[
+ D_n^{\rm row}=Cz(E_n I-\mathcal H_n),\qquad
+ C=-r'(2)>0.
+\]
+On each joint line the eigenvalue $e_{j,n}$ of this operator is the difference of the outward
+real log-modulus derivatives at $t=2$, line minus Perron, by~\cite[Section~9.1]{PW}. Both the
+derivative identity and the Perron identification hold below the transition too. The latter
+follows from positivity and connectedness by flips after adding a scalar to the generator. For a
+limiting zero list~\eqref{eq:p9}, the three losses at the midpoint, at the physical transfer,
+and in the generator converge respectively to
+\begin{equation}\label{eq:p16}
+ \sum G_b(-s,0),\qquad
+ \sum G_b(-s,\beta),\qquad
+ \kappa\sum\frac{c}{\cosh s+\sin b}.
+\end{equation}
+We allow a physical loss of infinity. The last formula differentiates~\eqref{eq:p9} at the lower
+edge. The Perron terms tend to zero, and the signs follow from $\Re t=u-\Im\zeta/\kappa$. These
+statements apply if either of the first two losses is bounded along the sequence.
+
+They apply also for bounded generator loss alone. In the $t$-strip, for all lines $y$ is
+exponentially small near real part zero at fixed nome. Thus on a fixed inner collar of the edge
+at 2 the pole-removed eigenvalues are nonzero by fusion and
+\[
+ w=\tfrac12\Re\log(1+y(t-2))-\log|f|
+\]
+is harmonic, zero on the edge, and bounded below by a fixed negative constant. Add a
+sufficiently large constant times $2-\Re t$ to make it nonnegative throughout the collar, by the
+other boundary and periodicity. Its inward derivative at 2 is bounded above when $e_{j,n}$ is
+bounded. This bounds its value at a fixed interior point. Indeed compare on a disk tangent at 2
+with the Poisson kernel, or use Harnack's lower bound at distance $s$ from tangency, at least
+$s/(2R)$ times the value at the center of a disk of radius $R$, and divide by $s$. Hence $|f|$
+has an interior lower bound there, as required for Section~\ref{sec:a1}.
+
+As $T\to\infty$,
+\begin{equation}\label{eq:p17}
+ H=4c \mass+O(\mass^3).
+\end{equation}
+The midpoint $T/2$ gives the upper bound by geometric summation. At any minimizer the two
+nearest terms then imply that both distances to the ends of its cell are at least $T/2-O(1)$.
+Their leading sum is at least $4c e^{-T/2}$ by AM--GM and their error is $O(\mass^3)$. For a
+list with any one of the three losses in~\eqref{eq:p16} bounded by $C_1 \mass$, every
+$e^{-|s|}=O_{C_1}(\mass)$ because each summand controls it from below. Expanding at the two
+ends, the second and third sums in~\eqref{eq:p16} equal respectively $c$ and $\kappa$ times the
+first, up to $O_{C_1}(\mass^2)$ in each sum. Indeed the first summand is $2c
+e^{-|s|}+O(e^{-3|s|})$, and the errors from the other two are bounded by a constant times $\sum
+e^{-2|s|}$. These estimates are uniform over lists.
+
+In particular,~\eqref{eq:p10} gives eigenlines attaining limiting physical loss $c
+dH+O(\mass^2)$ and generator loss $\kappa dH+O(\mass^2)$ in the sense of two-sided bounds on
+their accumulation values. The lower bounds hold for all nonleading lines by~\eqref{eq:p9}
+and~\eqref{eq:p16}, using compactness first at each fixed $z$. This proves the physical spectral
+assertion of Theorem~\ref{th:mass} since $4c^2=3$. We record the further implication, for fixed
+$C_1$ and sufficiently small $\mass$,
+\begin{equation}\label{eq:p18}
+ e_{j,n}\le C_1 \mass\quad\Longrightarrow\quad
+ -\log|\lambda_j(P_n)|\le (c/\kappa)e_{j,n}+O_{C_1}(\mass^2)+o_{n\to\infty;z}(1).
+\end{equation}
+The argument gives a strictly positive gap in the generator at any fixed noncritical activity,
+since a nonempty periodic list costs a positive amount in its last sum. Only a fixed-activity
+gap will be needed for locality.
+
+\section{Passing to local correlations}\label{sec:a4}
+
+This passage addresses a potential loss of the bottom of the spectrum. A sequence of normalized
+eigenvectors on larger and larger circles can have vanishing overlap with each fixed test. We
+cut an excitation into a finite interval, in coordinates where the vacuum is a product, and put
+that interval into arbitrarily large circles at the same activity. We first prove that suitable
+cuts exist.
+
+\subsection{Product coordinates on both intervals}\label{sec:a4.1}
+
+Use the orthogonal spectral transport $U_n$ of~\cite[Section~9.2]{PW}. Denote by $p_j$ the
+perfect rows with particles on the sites congruent to $j\bmod 3$, the transported vectors by
+$\Omega_{j,n}=U_n p_j$ and their projection by $\Pi_n$. Below the transition there is just one
+background, the empty row. Here are the details for that extension. Use $s=\sqrt z$ and the
+generator
+\[
+ z\mathcal H_n=\sum_i\{sP_{i-1}^{0}X_i P_{i+1}^{0}+(s^2-1)N_i-s^2 N_iN_{i+2}\},
+\]
+where $P_i^0=1-N_i$ and $X_i$ flips a bit. At zero the top vector is the empty row. The
+derivative argument of~\cite[Section~9.1]{PW} on the collar $15/8\le\Re t\le 2$ applies on
+$0<z\le z_0<z_c$ by~\cite[Sections~3.1 and 3.3]{PW}. It bounds the gap of this rescaled
+generator below by $c_{z_0}/C$. Here $C=O(1+|\log s|)$ at zero. In its integral representation
+\cite[Section~2]{PW}, for $z\le1/4$,
+\[
+ (1-r+zr)^2-4zr^2(1-r)
+   =(1-r-zr)^2+4zr(1-r)^2 .
+\]
+On $1-r\ge2z$ the first square controls $(1-r)^2/4$. On the remaining interval $r\ge1/2$,
+writing $v=1-r$, the denominator controls a constant times $\sqrt{((1+z)v-z)^2+z^3}$ (split at
+$v=z/2$). Integration gives the bound. Thus exactly the integrable logarithmic powers of
+\cite[(34)--(35)]{PW} suffice, with bounded finite-range coefficients and derivatives on the
+$s$-interval. The same construction commutes with every forbidden-bond projection and cyclic
+shifts. On either side the following properties hold at fixed $z$.
+
+\begin{enumerate}
+\item In both directions of conjugation a local operator can be computed using the evolution on
+a buffer of radius $l$ with norm error $C_{z,p}(1+|X|)^2\|A_X\|(1+l)^{-p}$ for every $p$, where
+$X$ is its support. Fixed truncated terms agree in all sufficiently large volumes.
+\item The Perron vector is $r_0^{-1/2}\sum_j\Omega_{j,n}$. The local diagonal limits of these
+vectors separately are the row laws of the stated pure phases by~\cite[Sections~12 and 15]{PW}
+and uniqueness below. In particular translation averages of any fixed row word on a segment of
+length $b$ have limiting variance $O_z(1/b)$, including the mixture if all translates are
+averaged. This follows by truncation at one third the separation in the product backgrounds. The
+phase means of such averages differ by $O(1/b)$.
+\item In the transported coordinates the excitation operator $D'_n=U_n^* D_n^{\rm row} U_n$ is a
+sum of translated local terms with rapidly summable tails, up to the common additive constant.
+More precisely, write the conjugate of each original site term as the radius-two truncation and
+differences of successive truncations, using the whole circle at the last step. At assigned
+radius $l$ the term has norm $O_{z,p}((1+l)^{-p})$, with the same coefficients on circles large
+enough to contain its buffer without wrapping. Fixed small changes in radii to contain the
+original support are immaterial.
+\end{enumerate}
+
+\subsection{A low excitation has vacuum local statistics}\label{sec:a4.2}
+
+Take normalized homogeneous joint eigenvectors $\psi_n$ orthogonal to $\Pi_n$, attaining the
+maximum in~\eqref{eq:p10}, and diagonalize the shift as well. Their vector states are
+translation invariant. We prove the following statement for these vectors, more generally for
+joint lines with midpoint modulus bounded below and generator loss bounded.
+
+\begin{lemma}\label{lem:statistics}
+Every such local limit on the legal row matrix algebra agrees with the Perron local limit.
+\end{lemma}
+\begin{proof}
+
+First take diagonal tests. Put $k\asymp n^{1/3}$ as in~\eqref{eq:p15}. Give a row word the
+probability proportional to its diagonal entry in
+$(V_n(u)V_n(u)^*)^{k/2}$, where $V_n(u)$ is the homogeneous midpoint transfer with its bulk
+modulus divided out. This is the row marginal of~\eqref{eq:p11}, with positive weights in the
+sign gauge. On diagonal events it differs by $o(1)$ uniformly from the diagonal law of
+$\Pi_n/r_0$, by~\eqref{eq:p15}, its lower-interval counterpart and the homogeneous leading
+estimates. The weight of $\psi_n$ in this positive spectral decomposition is at least $\exp(-C_z
+k)$. We will need a probability of error smaller than that.
+
+Let $E$ be the event that the frequency of a fixed word within a block of $b$ consecutive
+columns differs from its limiting translation mean by more than $\epsilon$. Choose $b$ a large
+fixed multiple of six. By property 2 and Chebyshev the limsup of the event probability
+in~\eqref{eq:p11} can be made arbitrarily small by increasing $b$. The same conclusion holds for
+$\Pi_n/r_0$ since the diagonal limit of this projection average is the mixture. Write $M=M_k$
+and $M(E)$ for its $b$-step kernel with this event imposed on the chosen horizontal row,
+counting the first column and excluding the last endpoint. Entrywise $0\le M(E)\le M^b$. For $l$
+a multiple of six near $C_z' k$, define $B=M^l M(E)M^l$ and $a_0=2l+b$. With $Q$ the orthogonal
+projection onto the large alternating lines, normality and Section~\ref{sec:a2} give
+\[
+ \|M^{a_0}-Q\|_{\rm HS}+\|M^{n-b}-Q\|_{\rm HS}
+       +\|M^l-Q\|_{\rm HS}=o(1)
+\]
+by taking $C_z'$ sufficiently large. Indeed the complement costs at most $2^{k/2}e^{-Hl/2}$, and
+$n e^{-kH}\to0$. Also $\|M(E)\|\le\|M^b\|=1+o(1)$. Entrywise comparison now gives
+\begin{equation}\label{eq:p19}
+ \|B\|^2\le\|B\|_{\rm HS}^2
+ \le \operatorname{tr}((M^{a_0})^{\mathsf T}B)
+ =\operatorname{tr}(M^{n-b} M(E))+o(1).
+\end{equation}
+For the equality one may use trace norm for the approximation of $M^{n-b}$, with cost $2^k
+e^{-H(n-b)/2}+o(1)$, and use Hilbert--Schmidt norms for the other factors. Both sides of the
+equality then reduce to $\operatorname{tr}(Q M(E))$. The trace on the right is $Z(n,k)$ times
+the event probability. Thus the marked block with buffers has norm less than an arbitrarily
+prescribed $\delta>0$ after choosing $b$.
+
+For precision about the amplification, partition into $b$-blocks ignoring fewer than $b$ sites.
+A global frequency deviation above $3\epsilon$ forces at least an $\epsilon$-fraction of bad
+blocks for sufficiently large $b,n$, since the word and boundary losses per block are $O(1/b)$.
+Color the blocks by their indices modulo $J=\lceil a_0/b\rceil+1$. Drop blocks within $2a_0$ of
+the seam. Some class then has at least an $\epsilon/2$-fraction bad among $N\asymp_z n/k$ blocks
+with disjoint buffers. For any specified $s$ marks the trace is bounded by
+$2^k\delta^s\exp(O_z(n e^{-kH}))$ by multiplying norms. The union over at most $J 2^N$ choices
+(using each class's own $N$) is $O_z(e^{-c_{z,\epsilon} n/k})$ if $2\delta^{\epsilon/2}<1$.
+Since $n/k\gg k$, the same deviations tend to zero under $|\psi_n|^2$. Shift invariance now
+identifies every limiting word probability with the vacuum mixture.
+
+We next identify the off-diagonal state. On a finite interval a local
+matrix has legal paths as indices and preserves the two endpoint bits. It acts as the identity
+outside, matching the common bits. Take the norm closure of the union over intervals. A positive
+limiting functional on this algebra is obtained by subsequences on all finite intervals. Write
+$U_i^0=P_{i-1}^0 X_i P_{i+1}^0$. For any local limiting state with the diagonal law $\gamma$
+just found, let $p_0,p_1$ be the single-bit conditional probabilities given the remaining row.
+For a cylinder event in the bits other than $i$, compress the state to the two legal
+alternatives at $i$. The resulting matrix of measures on eligible environments is positive
+semidefinite on every cylinder, hence on every Borel set by extension. With respect to the
+marginal on the other bits its diagonal densities are $p_0,p_1$, and the modulus of the
+off-diagonal density is at most $\sqrt{p_0p_1}$ almost everywhere. Thus
+\begin{equation}\label{eq:p20}
+ \Re\langle U_i^0\rangle\le 2\int\sqrt{p_0p_1}\,d\gamma .
+\end{equation}
+Both probabilities are positive on eligible environments by finite energy, clearing off-row
+neighbors. The right hand side in the row energy, substituted for the flip expectation and
+combined with the actual diagonal terms, cannot exceed the limiting maximal energy density of
+$\mathcal H_n$. Use a trial vector
+with amplitudes $\sqrt{\gamma(w)}$ on the words $w$ of a long segment,
+padded by two vacant sites to form a legal circle of length divisible
+by six. The vector has norm one. At each interior site the flip expectation is twice the expected
+geometric mean of the two conditional probabilities given the other bits of that segment.
+Conditioning on the rest of the infinite row can only decrease this mean by concavity. All
+diagonal terms at interior sites have the prescribed values. Since the flip coefficient is
+positive, the Rayleigh bound on the padded circle gives the assertion after averaging over
+sites. The boundary error per site tends to zero. Both the Perron state and the limit under
+consideration attain that maximal density by the bounded generator losses and shift invariance.
+Hence both saturate~\eqref{eq:p20} at every site. The same holds in each transported pure state,
+by the period-three averaged argument with its own diagonal law and the exponentially small loss
+on $\Pi_n$.
+
+Equality fixes the off-diagonal conditional density to $\sqrt{p_0p_1}$, since its
+modulus is bounded by this number. In the cyclic representation (the completion modulo null
+vectors for the inner product $\langle X,Y\rangle=\omega(X^*Y)$ of the limiting state $\omega$,
+with cyclic vector $\Omega=1$) the projection of $U_i^0\Omega$ on the diagonal functions is
+therefore $\sqrt{p_{1-j}/p_j}$ at bit $j$ when eligible, zero otherwise. Its squared norm is the
+eligibility probability, the entire squared norm. Partial flips intertwine diagonal tests with
+swapped tests, so this diagonal subspace is invariant under them. They generate all legal local
+matrix units together with the diagonal by deletion and insertion. This proves the lemma. It also shows that a local matrix acting on a pure vacuum can be approximated in vector norm by real
+local diagonal tests when the matrix and vacuum are real.
+\end{proof}
+
+\subsection{Cutting in product coordinates}\label{sec:a4.3}
+
+Let $\eta_n=U_n^*\psi_n$. By Lemma~\ref{lem:statistics} and property 1, on each fixed interval its diagonal law
+tends to the uniform mixture of perfect backgrounds. In particular, on a growing but
+sufficiently slow buffer around a prescribed seam it agrees with one perfect pattern with high
+total probability, each pattern having limiting probability $1/r_0$. Let $J_{n,j}$ be the
+diagonal projection prescribing the pattern $p_j$ on $[-l_n,l_n]$ about the seam. We can choose
+$l_n\to\infty$, $l_n=o(n)$, so that the probability of each larger pattern on $[-2l_n,2l_n]$
+still tends to $1/r_0$.
+
+We justify that this projection costs $o(1)$ in energy, even though the conjugated interaction
+need not preserve the pattern on an arbitrary vector. For a fixed radius cutoff $R$ consider
+just the terms of $D'_n$ of radius at most $R$ meeting the buffer. The double commutator
+\begin{equation}\label{eq:p21}
+ [J_{n,j},[D'_n,J_{n,j}]]
+\end{equation}
+for this truncation has expectation tending to zero on $\eta_n$ if the buffer grows sufficiently
+slowly. In detail, for \emph{each fixed} buffer and cutoff it is a local matrix with a common
+limit by property 3. Its expectation on any perfect background is exactly zero as that
+background is an eigenvector of the projection. Lemma~\ref{lem:statistics} applies after conjugation since each
+whole truncated term preserves legality, with an extra pair of unaltered endpoint bits if
+necessary. Take cutoff $R=l_n$ and use a diagonal choice, requiring the fixed-buffer expectation
+error to be at most $1/l_n$ before increasing that integer. Terms of radius $r>l_n$ contribute
+in norm at most $C_{z,p}\sum_{r>l_n}(l_n+r+1)(1+r)^{-p}=o(1)$. The scalar part commutes. Since
+$\eta_n$ is an eigenvector of $D'_n$,~\eqref{eq:p21} proves
+\begin{equation}\label{eq:p22}
+ \frac{\langle J_{n,j}\eta_n,D'_n J_{n,j}\eta_n\rangle}
+ {\|J_{n,j}\eta_n\|^2}=e_{j(n),n}+o(1)
+\end{equation}
+where $j(n)$ labels the chosen excitation. The projected vector remains orthogonal to every
+perfect row. We may take a normalized real or imaginary part with no higher energy since all
+these operators are real.
+
+Cut the resulting unit vector at the seam and extend it on any larger circle of length $N$,
+divisible by six, with background $p_j$ on the added sites. It stays legal and orthogonal to all
+backgrounds. Its energy for $D'_N$ is at most~\eqref{eq:p22} plus $o(1)$ uniformly for $N\ge
+2n$. To see this, subtract the energy of the corresponding perfect vector on each circle, which
+is exponentially small by~\cite[Section~9.1]{PW} and its lower-interval analogue. Terms of
+radius less than $l_n/3$ give identical differences by the buffer and the common coefficients.
+For larger radii whose terms agree away from the cut, only $O(r+1)$ centers near the cut or the
+two new joins can change the differences. Terms wholly within the added perfect part cancel.
+When a radius is comparable to the old circumference, count at most $n+O(r+1)=O(r+1)$
+potentially noncancelling centers even on the larger circle. The tail is summable and tends to
+zero. This argument subtracts the bulk before comparing the two volumes.
+
+\subsection{A test in one row}\label{sec:a4.4}
+
+Put $S_N=P_N P_N^{\mathsf T}=P_N^2 R^{-1}$ with our shift convention. For a fixed real row
+function $F$, identified with its diagonal matrix, one has
+\begin{equation}\label{eq:p23}
+ \operatorname{Cov}_{\mu_j}(F,\tau_{lg}F)
+ =\lim_{N\to\infty,\ 6\mid N}
+   \langle (1-\Pi_N)F\Omega_{j,N}, S_N^l(1-\Pi_N)F\Omega_{j,N}\rangle .
+\end{equation}
+Below the transition use the one-phase version. This is the stationary cylinder formula with a
+shift by $-l$ after $2l$ steps. For detail, in the upper interval~\cite[(59)]{PW} replaces a
+whole-row phase test on the Perron vector, normalized, by $\Omega_{j,N}$ up to $o(1)$. The test
+can be inserted at both ends since the labels match after the compensating shift with
+probability tending to one, by~\cite[Section~15.1]{PW}. Replacing a whole-row test by a fixed
+long segment and then increasing that segment identifies the plane conditioning by
+\cite[Section~15.2]{PW}. On the leading space $S_N^l\to I$ for fixed $l$ and off-diagonal matrix
+elements of $F$ between different backgrounds tend to zero by property 1. This gives the
+subtraction in~\eqref{eq:p23}.
+
+More generally two local tests separated by $b$ row steps in a pure phase have covariance bounded by
+\begin{equation}\label{eq:p24}
+ \|F\|_\infty\|G\|_\infty\, e^{-b b_*},\qquad
+ b_*=\liminf_{N\to\infty,\ 6\mid N}\min_{j\ \mathrm{nonleading}}
+                         -\log|\lambda_j(P_N)|.
+\end{equation}
+Indeed represent each observed strip by its weighted row kernel. Its norm is at most the sup
+norm of the test by entrywise domination by the unconstrained power of $P_N$. Normalize the two
+outer phase tests as above. Replacing the gap by the leading power has operator error at most
+the nonleading radius to power $b$. In the leading contribution only the corresponding phases
+survive, since all other label transitions have probability tending to zero and the tests are
+bounded. The transition through the leading space is the deterministic phase permutation in the
+limit by~\cite[(58)]{PW}. This gives the product of the two expectations. Taking the width limit
+for each fixed placement proves~\eqref{eq:p24}. The same bound holds with the axes interchanged.
+For general local observables in the definition of the plane mass the fixed support costs only a
+bounded number of rows. Thus~\eqref{eq:p24} gives the lower bound on the mass.
+
+For the reverse inequality fix $z$ close to criticality and let $\mass$ be small.
+In~\eqref{eq:p22} choose $n$ sufficiently large at this fixed $z$. After applying $U_N$ to the
+extended vector we have a real unit vector orthogonal to $\Pi_N$ with excitation expectation at
+most $\kappa d H+C_2\mass^2$, uniformly for sufficiently large $N$,
+by~\eqref{eq:p16}--\eqref{eq:p17}. Take $C_2>0$ absolute and sufficiently large. Its squared
+projection on the nonleading lines with
+\[
+ e_{j,N}\le \kappa d H+(C_2+1)\mass^2
+\]
+is at least $\mass^2/(\kappa dH+(C_2+1)\mass^2)>0$ by nonnegativity. By~\eqref{eq:p18} all
+these lines have physical loss at most $c dH+C_3 \mass^2$ for an absolute $C_3$ and
+sufficiently large $N$.
+
+The vector before transport is a fixed finite-interval matrix applied to $p_j$, with matching
+unchanged endpoint bits. Conjugating this matrix by $U_N$ gives a uniformly local approximation
+on $\Omega_{j,N}$ by property 1. Truncated operators preserve legality and can be read in the
+endpoint algebra after enlarging by a bond on each side. By the diagonal density proved
+after~\eqref{eq:p20}, we may approximate that local matrix on the limiting vacuum by a real local row
+function $F$. For a fixed local approximant $A$ the squared error is
+$\langle p_j,U_N^*(A-F)^*(A-F)U_N p_j\rangle$. By property~1, truncate
+$U_N^*A^*A U_N$, both cross terms and $U_N^*F^*F U_N$ to a common buffer.
+At fixed radius their expectations on the product background agree for all sufficiently
+large $N$. The norm errors tend to zero uniformly in those widths as the radius grows.
+Thus the squared error converges to its value in the limiting vacuum.
+Take both norm errors smaller than one eighth of the square root of the preceding
+positive lower bound. We have thus found a \emph{single} $F$ at this activity with squared
+weight at least $a_z>0$ on these nonleading lines, uniformly for all sufficiently large $N$.
+Equation~\eqref{eq:p23} and positivity of the spectral weights give
+\[
+ \operatorname{Cov}_{\mu_j}(F,\tau_{lg}F)
+       \ge a_z \exp[-2l(c dH+C_3 \mass^2)] \qquad(l\ge1).
+\]
+This proves Theorem~\ref{th:mass}. In particular the construction did not exchange a
+large-distance limit with a width-dependent choice of test.
+
+\section{Thermal differentiation and the spin susceptibility}\label{sec:a6}
+
+Write $Q(x)=\prod_{k\ge1}(1-x^k)$. Above the transition~\cite[(55)]{PW} gives
+$M=Q(x)Q(x^5)/Q(x^3)^2$, where $x=e^{-2\pi/L_{\rm per}}$. By the real modular product identity
+\[
+ Q(e^{-v})=(2\pi/v)^{1/2}e^{-\pi^2/(6v)+v/24}Q(e^{-4\pi^2/v})
+\]
+(the Dedekind eta transformation), substitution gives
+\begin{equation}\label{eq:p25}
+ M=\frac3{\sqrt5}\,q^{1/9}
+ \frac{Q(q^5) Q(q)}{Q(q^{5/3})^2}.
+\end{equation}
+Consequently $M'\sim (3\sqrt5)^{-1}\ath^{-1/9}t_0^{-8/9}$. The derivative here and below is with
+respect to $t_0$.
+
+\paragraph{The response in a pure phase.}\label{sec:a6.1}
+
+Convexity at coexistence alone does not identify the response of one pure state. Write $\nu$ for the uniform phase mixture, including
+the one-state case. For each fixed local $F$, on compact subintervals of either open phase
+interval near criticality,
+\begin{equation}\label{eq:p26}
+ \frac{d}{dt_0}\nu(F)
+   =\frac1{r_0}\sum_j\sum_{x\in\mathbb Z^2}
+                       \operatorname{Cov}_{\mu_j}(F,N_x).
+\end{equation}
+The sums on the right converge absolutely by~\eqref{eq:p24}.
+
+Here are details justifying differentiation. Use square tori of side $N$ divisible by six.
+Finite differentiation gives the sum of covariances with all particles. Partition the sites into
+fixed $3\times3$ cells. Each cell count has the same mean in every phase. The covariance with a
+distant cell has a summable exponential bound on the torus up to a uniform $O_p(N^{-p})$
+remainder for every $p$. To verify it choose the direction of larger cyclic separation and write
+the cell count as three sums along consecutive sites of a row in that orientation. The
+compression of each such triple count to $\Pi_N$ is a scalar up to $O_p(N^{-p})$. Indeed the
+three translated means sum to the same value on all backgrounds, and the cross terms are rapid
+by~\cite[Section~9.2]{PW}. For the one-dimensional leading space this is automatic. In the
+normalized trace with the $F$-strip, the longer gap is macroscopic, so replacing its power by
+its leading part costs exponentially little in trace norm by~\cite[Theorems~1--2]{PW}. With that
+factor of bounded rank, replacing the shorter gap costs $O_z(e^{-c_z b})$ in operator norm for a
+gap of $b$ levels. The scalar insertion gives the same multiple of the unmarked expectation up
+to rapid errors, since leading powers compose, and the cell mean on the torus is given by the
+same compression. This proves the stated bound. All these estimates are uniform on the indicated
+compact intervals by~\cite[Sections~2--4 and 9]{PW} and the fixed compact transport bounds. The
+torus expectations converge locally to $\nu$ by~\cite[Sections~6 and 15]{PW}. The same
+convergence is uniform there, either by the trace comparisons of those sections or by the
+uniform summable derivative bounds and pointwise convergence. Integrating the finite derivatives
+and passing to the limit proves~\eqref{eq:p26}, since each limiting cell covariance is the
+mixture of the pure covariances, continuous by the local convergence for mixture expectations.
+This grouped proof avoids summing long-range order in the symmetric mixture.
+
+The derivative of the finite torus pressure per site is the torus mean of $N_0$
+by translation invariance. Convexity bounds it between the left and right secant
+slopes at $t_0$. Taking the torus limit first and then shrinking the secant intervals
+gives $\nu(N_0)=p'(t_0)$ since~\eqref{eq:2} and its one-sided series give differentiability
+throughout the two open intervals under consideration.
+Taking $F=N_0$ in~\eqref{eq:p26} now proves the variance-density identity of Theorem~\ref{th:response} after averaging
+over translations. The absolute summability in~\eqref{eq:p24} justifies the usual box limit by
+counting pairs and then taking the separation cutoff to infinity. The same argument applies to
+any pair of bounded period-three weighted occupations. Denote the mixed spin and total-particle
+variance density in the favored phase by $\chi_{S,N}$.
+
+To identify this mixed response without differentiating a choice of boundary conditions, put
+$a_{r,j}=\mu_j(N_{(r,0)})$, $r=0,1,2$, and
+\[
+ B_{r,j}=\sum_x\operatorname{Cov}_{\mu_j}(N_{(r,0)},N_x).
+\]
+In the ordered interval use~\eqref{eq:p26} with $F=N_0 N_{(3l,0)}$ and let $l\to\infty$. The
+left observable converges in expectation to $\frac13\sum_j a_{0,j}^2$. The derivative converges
+to $\frac23\sum_j a_{0,j}B_{0,j}$. To justify the second limit, a site at distance $D_0$ from
+the nearer endpoint has covariance with the product bounded by $C_z e^{-c_zD_0}$, using
+maximum-coordinate distance. For large vertical separation apply~\eqref{eq:p24}. Otherwise a
+site outside the horizontal span is separated by a vertical line, or a site between the two
+endpoints has both horizontal gaps at least a constant times $D_0$. In the last case
+apply~\eqref{eq:p24} twice to factor the three-point expectation, and once to the two-point
+expectation. This bound is summable uniformly in $l$, with $O(D_0+1)$ sites per shell. At fixed
+distance from either endpoint apply~\eqref{eq:p24} to the remote endpoint. The estimates are
+uniform on compact activity intervals. The individual pure local probabilities are continuous
+there, by the phase tests of~\cite[Section~15]{PW} with error uniform on compacts where $M>0$,
+so one may again integrate and pass to the limit.
+
+Translation and reflection permute the favored and the two equal unfavored values, also for the
+$B_{r,j}$. Write these two responses as $B_A,B_B$. Applying~\eqref{eq:p26} also to $N_0$ yields
+\[
+ A'+2B'=B_A+2B_B,\qquad AA'+2BB'=A B_A+2B B_B .
+\]
+Since $A-B>0$, we obtain $A'=B_A$, $B'=B_B$, so $\chi_{S,N}=B_A-B_B=M'$. Cauchy--Schwarz on the
+two box sums gives $\chi_S p''\ge (M')^2$. The relative error in the leading term of $M'$ is
+$O(t_0)$ by~\eqref{eq:p25} and analyticity of $q(t_0)$. Combining it with
+Section~\ref{sec:pressure} gives
+\[
+ \frac{(M')^2}{p''}=
+ \frac{\ath^{13/9}}{150}\,t_0^{-13/9}
+ \left(1+\frac{3}{2\ath^{1/3}}t_0^{1/3}+O(t_0^{2/3})\right).
+\]
+The positive correction proves the last assertion of Theorem~\ref{th:response}. In particular
+the susceptibility is at least of order $\mass^{-26/15}$ on the ordered side. The direct upper
+bound from~\eqref{eq:p24} is $O(\mass^{-2})$ on both sides. There is a genuine exponent gap
+between these estimates.
+
+\section{Axial spectral edges of the occupation filters}\label{sec:a8}
+
+Let $\omega=e^{2\pi i/3}$, $e_1=(1,0)$, and define
+\[
+ \sigma_x=\sum_{k=0}^2\omega^{j(x)+k} N_{x+ke_1},\qquad
+ \varepsilon_x=\sum_{j=0}^2 N_{x+je_1}.
+\]
+Here $j(x)$ denotes the color. Use the complex conjugate on the second field. Above criticality
+take the uniform average \emph{after centering in each pure phase}. Denote this covariance by
+$C_z$ in all cases. The box sum of $\Re\sigma_x$ differs from that of $S_x$ of
+Theorem~\ref{th:response} only by a boundary sum, whose variance is $O_z(L)$ at fixed
+noncritical activity by~\eqref{eq:p24}. Thus the same bound applies to this real component in
+the favored phase. It also gives a lower bound of the same order for the phase-averaged complex
+susceptibility.
+
+\subsection{The marked spectral measure and the fixed-observable mass}\label{sec:a8.1}
+
+\begin{proposition}[Common axial edge]\label{prop:edge}
+At every $z>0$, including $z=z_c$, the three fields $F=N,\sigma,\varepsilon$ have
+the same finite axial rate
+\[
+ -\lim_{l\to\infty}\frac{1}{2l}\log C_z(F_0,F_{lg})=b_N(z),\qquad g=(-1,2).
+\]
+\end{proposition}
+\begin{proof}
+For each activity there is a positive finite measure $\mathcal M_z$ on pairs $(p,\lambda)$, $p$
+modulo $2\pi$, $|\lambda|\le1$, satisfying
+\begin{equation}\label{eq:p39}
+ C_z(N_0,N_{(s,t)})=\int e^{ips}\lambda^t\,d\mathcal M_z,
+ \qquad t\ge0,\qquad \lambda^2=e^{ip}|\lambda|^2.
+\end{equation}
+Indeed use the joint spectral measure of the shift and $P_n$ at $(1-\Pi_n)N_0 v_n$, where $v_n$
+is the positive Perron vector. At criticality take only the Perron line for $\Pi_n$. For every
+fixed displacement the stationary cylinders converge locally by~\cite[Sections~6 and 15]{PW}
+and, at criticality, by DLR compactness and uniqueness. In the upper interval~\cite[(50),
+(58)]{PW} and the vanishing cross terms between transported phases show that the removed term
+tends to the average of products of the phase expectations. Thus all the moments
+in~\eqref{eq:p39} converge. The identity for $\lambda$ follows from the adjoint identity, also
+giving $\bar\lambda=e^{-ip}\lambda$. These moments consequently determine the measure by
+polynomial approximation on the compact joint spectral set. Complex conjugation preserves it
+with $(p,\lambda)\mapsto(-p,\bar\lambda)$.
+
+Put $E=-\log|\lambda|$, allowing $+\infty$. On the shear axis~\eqref{eq:p39} becomes a Laplace
+integral with factor $e^{-2lE}$. The three weights for $N,\sigma,\varepsilon$, respectively, are
+\begin{equation}\label{eq:p40}
+ 1,\qquad W_1(p)=\left|\sum_{j=0}^2 e^{ij(p-2\pi/3)}\right|^2,
+ \qquad W_0(p)=\left|\sum_{j=0}^2e^{ijp}\right|^2 .
+\end{equation}
+The horizontal marginal has no atoms. Its Fourier coefficients tend to zero by~\eqref{eq:p24},
+or at criticality by tail triviality of the unique state. Indeed conditioning a fixed local test
+outside a growing box gives convergence to its mean in $L^1$, which controls its covariance with
+any uniformly bounded remote test. Ces\`aro averaging the coefficients after a frequency shift
+rules out each atom. Thus each filter is positive almost everywhere for the same measure. They
+have exactly the same essential bottom $b_N=\operatorname{ess\,inf} E$. It is finite because the
+connected covariance at a nearest-neighbor vertical pair is strictly negative by exclusion and
+positive one-site means, and~\eqref{eq:p39} at $(0,1)$ would vanish if $\lambda=0$ almost
+surely. Consequently for all three fields the limit of $-\log C_z(F_0,F_{lg})/(2l)$ exists and
+equals $b_N$, by restricting the integral to $E\le b_N+\delta$ and letting $\delta\downarrow0$.
+The Euclidean mass is $b_N/c$.
+\end{proof}
+
+In particular for either fixed filter off criticality
+\begin{equation}\label{eq:p41}
+ b_N\ge 3d \mass-O(\mass^2).
+\end{equation}
+For the opposite bound, we use the covariance sum. At any site the absolute covariance with the
+origin averaged after centering is at most $e^{-b_N |t|}$ by~\eqref{eq:p39}, and also
+$e^{-b_N|s|}$ by interchanging axes. The same estimate up to an absolute constant holds in
+individual pure phases. For this assertion, use the finite vectors $(1-\Pi_n)N_i\Omega_{j,n}$
+separately. Their squared spectral weights for the \emph{modulus} average to those of the
+occupied Perron insertion in the limit. For all even powers this follows from~\eqref{eq:p23}
+and~\eqref{eq:p39}, hence for every continuous function of the modulus. This works equally at
+translates by phase permutation. Thus each limiting modulus measure is supported on
+$[0,e^{-b_N}]$. Apply Cauchy--Schwarz to the two end vectors of the pure-phase transfer formula,
+using the prescribed phase at each end, with $|P_n|^{|t|/2}$ acting on each end vector. This
+proves the estimate, with no cancellation needed. In fact for bounding the phase-averaged
+complex susceptibility~\eqref{eq:p39} alone suffices.
+
+The two-dimensional covariance sum for the phase-averaged complex spin is therefore
+$O(1+b_N^{-2})$, and likewise for the particle variance. Using the ordered spin bound and the
+disordered variance asymptotic of Theorem~\ref{th:response} gives
+\begin{equation}\label{eq:p42}
+ b_N=O(t_0^{13/18})\quad(t_0>0),\qquad
+ b_N=O(|t_0|^{1/6})\quad(t_0<0).
+\end{equation}
+In fact both big-O estimates in~\eqref{eq:p42} can be replaced by little-o. By~\eqref{eq:p42}
+the bottom tends to zero. For any fixed $k$, the shear moment $J_z(k)=\int e^{-2k E}\,d\mathcal
+M_z$ converges to $J_{z_c}(k)$ by critical uniqueness and convergence of all pure states on each
+fixed window. The latter moment tends to zero as $k\to\infty$ by tail triviality. For
+$r=\max(|s|,|t|)\ge2k$,~\eqref{eq:p39} in the better orientation bounds the absolute covariance
+by $J_z(k)e^{-(r-2k)b_N}$. Summing shells, multiplying by $b_N^2$, then sending $z\to z_c$ and
+finally $k\to\infty$ gives zero. The same holds for the averaged filter sum by finite expansion.
+Hence the phase-averaged complex spin susceptibility is $o(b_N^{-2})=o(\mass^{-2})$, and the
+two response estimates imply the asserted improvements. These are still weaker than the bound of
+Theorem~\ref{th:mass} with a variable test.
+
+\subsection{An energy constraint on horizontal momentum}\label{sec:a8.2}
+
+At criticality the support of~\eqref{eq:p39}, as $E\downarrow0$, satisfies
+\begin{equation}\label{eq:p43}
+ p=p_*+\delta p,\quad p_*\in\{0,2\pi/3,-2\pi/3\},\qquad
+ |\delta p|\le E/c+O(E^2),\qquad
+ \lambda=e^{-E-ip_*+i\delta p/2}.
+\end{equation}
+Here and below distances on the circle use the shortest representative. We prove this directly,
+since the phase information matters for nonaxial correlations.
+
+Every support point with $|\lambda|>0$ can be approached by finite-cylinder joint lines. For
+those lines the unnormalized bulk loss at the physical point is bounded, by the vacuum
+correction~\eqref{eq:1}. At zero nome the local compactness argument of Section~\ref{sec:a1}
+works on each bounded height interval as in Section~\ref{sec:b5.1}, with the area bound
+following from the physical lower bound. For the second center, truncate the strip between $\Re t=2+\epsilon$
+and $3-\epsilon$ just beyond the height interval in question. The disk estimate in
+Section~\ref{sec:a1} gives $\log|y|\le -c_\epsilon n$ on the vertical sides, with the
+constant depending also on the truncation. On the horizontal sides use $\log\phi$.
+The harmonic measure of the vertical sides is bounded below on each interior compact,
+so the subharmonic comparison still gives exponential decay. At the first center use the
+imposed zero as before. Hence any subsequential limit $f$ has modulus one on the edges with local analytic
+extension there and modulus at most one inside (boundedness and harmonic measure). The same
+collar argument and limiting fusion equation give zeros only on $\Im\zeta=\pm\beta$. The values
+are
+\[
+ f(i\beta)=\lambda,\qquad f(-i\pi/2)=e^{-ip}.
+\]
+Indeed at the lower edge $B_\beta(-i\pi/2)=e^{i\pi/3}$, and the two bulk-removed normalizations
+coincide there for $6\mid n$.
+
+The nonnegative superharmonic function $-\log|f|$ is the sum of its zero Green functions and
+\[
+ (A_0 e^x+B_0 e^{-x})\cos\theta,\qquad A_0,B_0\ge0,\quad \zeta=x+i\theta .
+\]
+For detail, divide out finite subsets of zeros by strip Blaschke factors, preserving the bound
+one by the maximum principle. The resulting increasing Green sums are bounded at the physical
+evaluation. The remainder is nonnegative harmonic by local convergence off the zeros and
+removability, with zero boundary values on finite edge intervals. Mapping by $e^\zeta$ to the
+right half-plane, its positive harmonic representing measure is supported on 0 and infinity,
+giving the stated expression. Local analytic extension and modulus one exclude all other
+boundary mass.
+
+At $i\beta$ each zero with real coordinate $s$ contributes at least $c' e^{-|s|}$, uniformly for
+either sign, so $\sum e^{-|s|}+A_0+B_0=O(E)$. For small $E$ expand the logs of the factors on a
+fixed rectangle about the origin reaching both edges. The leading terms from zeros on the right
+and left are respectively $-2c e^{-s}e^\zeta$ and $-2c e^s e^{-\zeta}$, after a constant
+imaginary term. The total error is $O(\sum e^{-2|s|})=O(E^2)$ uniformly. Taking harmonic
+conjugates, or using the convergent products with the constant phases removed, yields
+\[
+ \log f(\zeta)=i\vartheta-A e^\zeta-B e^{-\zeta}+O(E^2),\qquad A,B\ge0.
+\]
+By~\eqref{eq:p8} at the origin without the inverse product, $3\vartheta\in 2\pi\mathbb
+Z+O(E^2)$, because $2\cos\alpha=1$. The evaluations at $i\beta,-i\pi/2$ give $E=c(A+B)+O(E^2)$
+and $-p=\vartheta+A-B+O(E^2)$ modulo $2\pi$. The branch of the square root in~\eqref{eq:p39} is
+fixed by the value at $i\beta$. This proves~\eqref{eq:p43}.
+
+\subsection{What suffices for all directions}\label{sec:a8.3}
+
+Let $F_j(u)$ denote the critical measure of $E\le u$ in the neighborhood $|p-2\pi j/3|<\pi/3$,
+$j=0,1,-1$. In particular $F_1=F_{-1}$. The filters in~\eqref{eq:p40} are $9+O(E^2)$ on the
+corresponding low-energy sector and $O(E^2)$ on the other two. Thus for $0<r<2$ the two-sided
+axial power of exponent $r$ is \emph{equivalent} to $F_j(u)\asymp u^r$ for the respective
+sector. To see this let $A(u)$ denote cumulative mass with the filter inserted and write
+$L(t)=\int e^{-tE}\,dA(E)$. Then $A(u)=9F_j(u)+O(u^2)$. A two-sided bound $A(u)\asymp u^r$ gives
+the lower bound by restricting to $E\le1/t$, and the upper bound by summing intervals
+$[k/t,(k+1)/t]$ with weights at most $e^{-k}$. Conversely bounds on $L(2l)$ extend to all large
+real arguments by monotonicity. If $L(t)\asymp t^{-r}$, then $A(1/t)\le eL(t)$ and, for a
+sufficiently large constant $b$,
+\[
+ A(b/t)\ge L(t)-e^{-b/2}L(t/2)\ge c't^{-r}.
+\]
+Since $r<2$, the filter error is negligible in both directions.
+
+A stronger scalar condition suffices to control every direction. If for one sector
+\begin{equation}\label{eq:p44}
+ F_j(u)\sim D_j u^r,\qquad D_j>0,\qquad
+ (j,r)=(1,4/15)\ \text{or}\ (0,8/5),
+\end{equation}
+then its filtered two-point function has real part comparable to $|x|^{-r}$ and absolute value
+$O(|x|^{-r})$, uniformly in direction. To prove this rotate or reflect the lattice so the
+separation $(s,t)$ has $t>0$, $|s+t/2|\le t/2$. The six normal directions cover the plane in
+these sectors. Lattice symmetry preserves the unique critical law. It sends the horizontal
+filter offsets to $l(a,b)$, $l=0,1,2$, along a bond, and changes the color functional by at most
+an overall sign. Denote the corresponding target momentum by $p_*$, allowing the conjugate
+charged sector.
+
+At low energy the insertion factor at the second endpoint, after factoring out its center phase,
+is a sum of three powers of
+\[
+ z'=e^{ipa}\lambda^b e^{-ip_*(a-b)}.
+\]
+The first endpoint contributes the sum of the corresponding inverse powers. This follows by
+expanding the two filters in~\eqref{eq:p39}, for $t\ge3$. Their product is $9+O(E^2)$ on the
+desired sector by cancellation of the linear terms, and $O(E^2)$ on each other sector because
+both sums vanish at the limiting nontrivial cube root. High energies are exponentially
+negligible using the original powers $t+(l-l')b\ge t-2$. The center phase on the desired sector
+after demodulation is exactly $e^{i(s+t/2)\delta p}$. The errors just bounded contribute
+$O(t^{-2})$.
+
+Under~\eqref{eq:p44} the Laplace mass is asymptotic to $D_j\Gamma(1+r)t^{-r}$. With the
+additional weight $(tE)^2$ the ratio tends to $r(r+1)$, by rescaling the Stieltjes integrals
+with an exponential tail bound. Applying $\cos y\ge1-y^2/2$ and~\eqref{eq:p43}, the limiting
+lower ratio for the real part, relative to nine times the Laplace mass, is at least
+\[
+ 1-\frac{r(r+1)}{8c^2}=1-\frac{r(r+1)}6>0
+\]
+for both exponents. The upper bound is immediate by absolute values. This is a conditional
+reduction. No estimate of the type~\eqref{eq:p44} has been assumed in any of the theorems above.
+
+\section{Scope of the limits and finite checks}\label{sec:scope}
+\subsection{What remains open}
+For a centered row test $S$ the spectral projections $\Pi_j$ of the
+shear $H H^{\mathsf T}/\lambda_n(0)^2$ enter a two-point function through
+$\|\Pi_j S v_n\|^2$. A torus trace uses the dimensions of these spaces.
+For example, take energies $a j/n$, $1\le j\le n$, and squared weights
+$(j/n)^r-((j-1)/n)^r$, where $a,r>0$. Changing $r$ leaves every unmarked
+trace unchanged but changes the limiting cumulative weight on $[0,a]$
+to $(u/a)^r$. Even positive overlap at each width can disappear in
+the limit. In Theorem~\ref{th:mass} the finite interval and its test
+are chosen at a fixed activity. There is no estimate there of the
+overlap of a prescribed spin with the cut excitation.
+
+In particular, the critical plane spin law $|x|^{-4/15}$, a matching
+upper bound for the ordered susceptibility and the nondegeneracy and
+uniqueness of the plane thermal limit remain open here. The integrated
+responses in \eqref{eq:42} and \eqref{eq:58} do not give pointwise Ward
+identities for local fields. The winding weights in \eqref{eq:3} are
+signed and the chiral projection in \eqref{eq:63} involves a whole cut.
+Neither construction supplies a positive exploration with the domain
+Markov property. Russo--Seymour--Welsh (RSW) crossing estimates and
+convergence of interfaces or loops to Schramm--Loewner evolution (SLE)
+or conformal loop ensembles (CLE) remain unresolved.
+
+\subsection{Finite verification}
+The accompanying program checks the eighteen theta shift residues in
+Lemma~\ref{lem:face}. For the exceptional entry it checks the common shift triple
+$(0,0,1)$. The factor $F^2$ follows from the face blocks in the proof.
+The residue tests for~\eqref{eq:26} and~\eqref{eq:43} compare the resulting sets of gaps and weights
+without checking each phase assignment separately. Other exact checks cover the
+cyclotomic winding equations, path algebra, triangular subdivisions and band
+inequality (four cyclic words at a cut and three choices per band, hence $3^4=81$
+products). They include all 124 folded Fourier coefficients for the four numerators
+in~\eqref{eq:55}, the twisted matrix~\eqref{eq:61} in the unscaled basis, rectangular
+rotations, pole factors, the linear cancellation and quadratic coefficient in the
+ordered trace, the first nome coefficients, response constants and filter identities.
+
+Over two prime fields the program tests finite examples of face exchange, fusion
+with unequal parameters, the current, rotations and the $4\times4$ contact term.
+For the last test it uses the rational derivative $dW/ds$ at $t=1$, where
+$s(t)=\tan(\gamma(2-t))/\sin\gamma$. Let $D_f$ be the quotient in~\eqref{eq:41}
+with $W$ in place of $\widehat W$ and $dW/ds$ in the numerator. With
+$b(t)={\cal B}(t)/(1-r(t))$ continued to $1$, the chain rule restores the
+normalization as $\mathcal O_f=b'(1)/b(1)+s'(1)D_f$. The program divides by each
+exterior weight and multiplies back by that same weight before comparing the sum
+with the transfer trace. This checks the summed insertion and a nonzero contribution
+from the forbidden pair. It does not independently check each conditional quotient.
+
+Numerical tests include the four width-three contour integrals modulo
+$4\pi^2$, the kernel masses, the critical Perron and charged levels,
+the cylinder variance, the torus trace and its shear response, and the
+twisted sectors for both nonzero circumference classes. At nonzero
+nome a periodic discretization of the logarithmic equation is compared
+with traces of finite alternating matrices. These tests detect errors
+in signs, orientations and normalizations. The contour continuation,
+the uniform spectral bounds, transport to the plane and limiting
+statements are analytic arguments. No infinite-volume result follows
+from the finite checks alone.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and
+proof strategy, reviewed and revised the manuscript, and take responsibility for the content of
+the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification
+scripting, and manuscript drafting.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{Baxter}
+R.~J. Baxter,
+\href{https://doi.org/10.1088/0305-4470/13/3/007}{Hard hexagons: exact solution},
+\emph{J. Phys. A: Math. Gen.} \textbf{13} (1980), no.~3, L61--L70.
+
+\bibitem{BaxterBook}
+R.~J. Baxter,
+\href{https://physics.anu.edu.au/research/ftp/_files/Exactly.pdf}{\emph{Exactly Solved Models in
+Statistical Mechanics}},
+Academic Press, London, 1982, Chapter~14.
+
+\bibitem{BP}
+R.~J. Baxter and P.~A. Pearce,
+\href{https://doi.org/10.1088/0305-4470/15/3/027}{Hard hexagons: interfacial tension and
+correlation length},
+\emph{J. Phys. A: Math. Gen.} \textbf{15} (1982), no.~3, 897--910.
+
+\bibitem{CIZ}
+A.~Cappelli, C.~Itzykson and J.-B. Zuber,
+\href{https://doi.org/10.1007/BF01221394}{The A-D-E classification of minimal and $A_1^{(1)}$
+conformal invariant theories},
+\emph{Comm. Math. Phys.} \textbf{113} (1987), no.~1, 1--26.
+
+\bibitem{Fujimoto}
+M.~Fujimoto,
+\href{https://doi.org/10.1007/BF01334755}{Hard-hexagon model: Anisotropy of correlation
+length and interfacial tension},
+\emph{J. Stat. Phys.} \textbf{59} (1990), nos.~5--6, 1355--1381.
+\href{https://doi.org/10.1007/BF01020890}{Erratum},
+\emph{J. Stat. Phys.} \textbf{62} (1991), nos.~1--2, 503--504.
+
+\bibitem{KP}
+A.~Kl\"umper and P.~A. Pearce,
+\href{https://doi.org/10.1007/BF01057867}{Analytic calculation of scaling dimensions:
+Tricritical hard squares and critical hard hexagons},
+\emph{J. Stat. Phys.} \textbf{64} (1991), nos.~1--2, 13--76.
+
+\bibitem{KPfusion}
+A.~Kl\"umper and P.~A. Pearce,
+\href{https://doi.org/10.1016/0378-4371(92)90149-K}{Conformal weights of RSOS lattice models and
+their fusion hierarchies},
+\emph{Physica A} \textbf{183} (1992), no.~3, 304--350.
+
+\bibitem{Pei}
+Y.~R. Pei,
+\emph{The critical Potts and random-cluster models on the torus: finite-size spectrum
+and homology of clusters},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25576210}{doi:10.5281/zenodo.25576210}.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu,
+\emph{Exact Critical Fugacity and Phase Transition for the Hard-Hexagon Model},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25763078}{doi:10.5281/zenodo.25763078}.
+
+\bibitem{Bal}
+R.~Vanhove, M.~Bal, D.~J. Williamson, N.~Bultinck, J.~Haegeman and F.~Verstraete,
+\href{https://doi.org/10.1103/PhysRevLett.121.177203}{Mapping topological to conformal field
+theories through strange correlators},
+\emph{Phys. Rev. Lett.} \textbf{121} (2018), no.~17, 177203.
+\end{thebibliography}
+\end{document}
+
