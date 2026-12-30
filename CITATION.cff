@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the paper when using these results or the accompanying verification program."
 type: software
 title: "The critical torus partition function and correlation lengths for hard hexagons"
-version: "1.0.0"
+version: "1.0.1"
+doi: "10.5281/zenodo.25765767"
 date-released: 2026-12-30
 authors:
   - family-names: Wu
@@ -13,10 +14,13 @@ authors:
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
 preferred-citation:
-  type: article
+  type: unpublished
   status: preprint
   title: "The critical torus partition function and correlation lengths for hard hexagons"
   year: 2026
+  version: "1.0.1"
+  doi: "10.5281/zenodo.25765767"
+  url: "https://github.com/zxcipo753/hard-hexagon-c45-torus-partition-critical-exponents"
   authors:
     - family-names: Wu
       given-names: Peiwei

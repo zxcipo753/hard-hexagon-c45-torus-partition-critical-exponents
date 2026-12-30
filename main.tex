@@ -2771,7 +2771,7 @@ function $F$, identified with its diagonal matrix, one has
  =\lim_{N\to\infty,\ 6\mid N}
    \langle (1-\Pi_N)F\Omega_{j,N}, S_N^l(1-\Pi_N)F\Omega_{j,N}\rangle .
 \end{equation}
-Below the transition use the one-phase version. This is the stationary cylinder formula with a
+Below the transition there is only one phase. This is the stationary cylinder formula with a
 shift by $-l$ after $2l$ steps. For detail, in the upper interval~\cite[(59)]{PW} replaces a
 whole-row phase test on the Perron vector, normalized, by $\Omega_{j,N}$ up to $o(1)$. The test
 can be inserted at both ends since the labels match after the compensating shift with
@@ -3197,11 +3197,24 @@ the uniform spectral bounds, transport to the plane and limiting
 statements are analytic arguments. No infinite-volume result follows
 from the finite checks alone.
 
+\section*{Formalization}
+The Stage-1 Lean 4 archive \texttt{HardHexagon-lean4-stage1-v101.tar.gz}
+contains 168 named declarations, including 105 theorems, in 14 subject
+modules. It proves finite transfer identities, character calculations
+and implications under explicit analytic hypotheses. None of the nine
+numbered results is formalized in full. Lemma~\ref{lem:statistics} remains
+open in Lean. The critical torus limit, the Gibbs measure arguments and
+the correlation length asymptotics rely on analytic proofs.
+The open-path calculation in \texttt{Rogers.lean} is supplementary.
+The independent program \texttt{verify.py} performs the finite checks
+and numerical tests described above.
+
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and
-proof strategy, reviewed and revised the manuscript, and take responsibility for the content of
-the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification
-scripting, and manuscript drafting.
+proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and
+take responsibility for the content of the paper. AI assistants (Antigravity and Codex)
+contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript
+drafting.
 
 \clearpage
 \phantomsection\addcontentsline{toc}{section}{References}
@@ -3258,9 +3271,9 @@ Zenodo (2026).
 
 \bibitem{PW}
 Q.~Peng and P.~Wu,
-\emph{Exact Critical Fugacity and Phase Transition for the Hard-Hexagon Model},
+\emph{Gibbs Measures for the Hard-Hexagon Model at All Activities},
 Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.25763078}{doi:10.5281/zenodo.25763078}.
+\href{https://doi.org/10.5281/zenodo.25776873}{doi:10.5281/zenodo.25776873}.
 
 \bibitem{Bal}
 R.~Vanhove, M.~Bal, D.~J. Williamson, N.~Bultinck, J.~Haegeman and F.~Verstraete,
